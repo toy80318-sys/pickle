@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /_build/
 
-Sitemap: https://toy80318-sys.github.io/sitemap.xml
+Sitemap: https://toy80318-sys.github.io/pickle/sitemap.xml
