@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>종합소득세 계산기 (2026 누진세율) — 계산기랩</title>
+  <meta name="description" content="연간 총수입과 필요경비, 소득공제를 넣으면 종합소득세 과세표준과 산출세액, 지방소득세까지 계산합니다. 2026년 8단계 누진세율표와 절세 포인트 정리.">
+  <meta name="author" content="계산기랩 편집팀">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://toy80318-sys.github.io/tools/income-tax.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="계산기랩">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="종합소득세 계산기 (2026 누진세율) — 계산기랩">
+  <meta property="og:description" content="연간 총수입과 필요경비, 소득공제를 넣으면 종합소득세 과세표준과 산출세액, 지방소득세까지 계산합니다. 2026년 8단계 누진세율표와 절세 포인트 정리.">
+  <meta property="og:url" content="https://toy80318-sys.github.io/tools/income-tax.html">
+  <meta property="og:image" content="https://toy80318-sys.github.io/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="google-adsense-account" content="ca-pub-1613656601514638">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1613656601514638" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://toy80318-sys.github.io/"},{"@type":"ListItem","position":2,"name":"종합소득세 계산기","item":"https://toy80318-sys.github.io/tools/income-tax.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"종합소득세 계산기 (2026 누진세율)","url":"https://toy80318-sys.github.io/tools/income-tax.html","applicationCategory":"FinanceApplication","operatingSystem":"Any (웹 브라우저)","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isAccessibleForFree":true,"provider":{"@type":"Organization","name":"계산기랩"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="계산기랩 홈">
+      <span class="brand-mark" aria-hidden="true">계</span>
+      <span>계산기랩<small>CalcLab · 2026 기준</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-controls="site-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="../index.html">전체 계산기</a><a href="../index.html?cat=tax" class="is-active">세금</a><a href="../index.html?cat=pay">급여·퇴직</a><a href="../index.html?cat=biz">사업자</a><a href="../index.html?cat=home">부동산·대출</a><a href="../about.html">사이트 소개</a>
+      <a class="nav-cta" href="../index.html#tools">계산기 찾기</a>
+    </nav>
+  </div>
+</header>
+<main id="main"><div class="container">
+  <nav class="crumbs" aria-label="현재 위치">
+    <a href="../index.html">홈</a><span class="sep">›</span>
+    <a href="../index.html#tools">계산기</a><span class="sep">›</span>
+    <span aria-current="page">종합소득세</span>
+  </nav>
+
+  <div class="page-head">
+    <h1>종합소득세 계산기</h1>
+    <p class="lede">
+      5월이 되면 사업소득·근로소득·이자·배당을 합쳐 종합소득세를 신고합니다. 총수입과 필요경비, 소득공제를 넣으면
+      <strong>과세표준·산출세액·지방소득세·실효세율</strong>까지 계산하고, 내가 어느 세율 구간에 있는지 표로 보여 줍니다.
+    </p>
+    <div class="page-meta">
+      <span class="tag">2026년 8단계 누진세율</span>
+      <span class="tag">지방소득세 포함</span>
+      <span class="tag">최근 업데이트 2026-12-14</span>
+    </div>
+  </div>
+
+  <div class="calc-layout">
+    <section class="calc-card" aria-labelledby="calc-title">
+      <div class="calc-card-head">
+        <h2 id="calc-title">소득·공제 입력</h2>
+        <span class="hint">입력 즉시 계산</span>
+      </div>
+      <div class="calc-body">
+        <form id="calc-form" novalidate>
+          <div class="field">
+            <span class="label">소득 종류</span>
+            <div class="seg">
+              <label><input type="radio" name="kind" value="business" checked><span>사업소득</span></label>
+              <label><input type="radio" name="kind" value="work"><span>근로소득</span></label>
+            </div>
+            <p class="help">프리랜서·개인사업자는 사업소득, 회사원은 근로소득입니다. 근로소득은 근로소득공제가 자동 적용됩니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="gross">연간 총수입 <span class="sub">세전</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="gross" value="50,000,000" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+
+          <div class="field" id="expense-field">
+            <label for="expense">필요경비 <span class="sub">사업소득</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="expense" value="20,000,000" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <p class="help">장부 기장 시 실제 경비, 무기장 시 수입 × 단순경비율로 계산한 금액. 모르면 <a href="freelancer-tax.html">3.3% 계산기</a>에서 경비율로 확인하세요.</p>
+          </div>
+
+          <div class="field">
+            <label for="family">부양가족 수 <span class="sub">본인 포함</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="family" value="1" inputmode="numeric" autocomplete="off">
+              <span class="unit">명</span>
+            </div>
+            <p class="help">1인당 기본공제 150만원. 소득·나이 요건을 충족하는 부양가족만 포함합니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="other-ded">기타 소득공제 <span class="sub">선택</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="other-ded" value="0" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <p class="help">국민연금·건강보험료, 노란우산공제, 주택임차료, 연금저축 납입액 등. 합산 금액을 넣으세요.</p>
+          </div>
+
+          <div class="field">
+            <label for="credit">세액공제 <span class="sub">선택</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="credit" value="70,000" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <p class="help">표준세액공제 7만원이 기본입니다. 자녀·연금계좌·기부금 세액공제가 있으면 합산해 넣으세요.</p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" id="reset">초기화</button>
+            <button type="button" class="btn" data-copy-result="result">결과 복사</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <aside class="result-card" id="result" aria-live="polite">
+      <div class="result-head">
+        <span class="label">총 납부세액 (지방세 포함)</span>
+        <button class="icon-btn" type="button" data-copy-result="result" aria-label="결과 복사" title="결과 복사">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+        </button>
+      </div>
+      <div class="result-main">
+        <div class="big" id="tax-big">3,239,500<em>원</em></div>
+        <div class="sub" id="tax-sub">과세표준 28,500,000원 · 실효세율 6.5%</div>
+        <div class="result-badge" id="rate-badge">한계세율 15% 구간</div>
+      </div>
+      <div class="result-rows">
+        <div class="rrow"><span class="k">연간 총수입</span><span class="v" id="r-gross">50,000,000원</span></div>
+        <div class="rrow"><span class="k">필요경비</span><span class="v" id="r-expense">20,000,000원</span></div>
+        <div class="rrow"><span class="k">소득금액</span><span class="v" id="r-income">30,000,000원</span></div>
+        <div class="rrow"><span class="k">소득공제 합계</span><span class="v" id="r-ded">1,500,000원</span></div>
+        <div class="rrow total"><span class="k">과세표준</span><span class="v" id="r-base">28,500,000원</span></div>
+        <div class="rrow"><span class="k">산출세액</span><span class="v" id="r-calctax">3,015,000원</span></div>
+        <div class="rrow minus"><span class="k">세액공제</span><span class="v" id="r-credit">-70,000원</span></div>
+        <div class="rrow"><span class="k">결정세액 (국세)</span><span class="v" id="r-decided">2,945,000원</span></div>
+        <div class="rrow"><span class="k">지방소득세 (10%)</span><span class="v" id="r-local">294,500원</span></div>
+        <div class="rrow total"><span class="k">총 납부세액</span><span class="v" id="r-total">3,239,500원</span></div>
+        <div class="rrow"><span class="k">실효세율</span><span class="v" id="r-effective">6.5%</span></div>
+      </div>
+      <div class="result-foot">
+        <button class="btn" type="button" data-copy-result="result">결과 복사하기</button>
+      </div>
+      <p class="result-note">※ 원천징수된 세금(3.3% 등)은 기납부세액으로 차감됩니다. 이 계산기는 납부할 총세액 기준입니다.</p>
+    </aside>
+  </div>
+
+  <article class="article" id="guide" style="margin-top:28px">
+    <h2>종합소득세는 ‘모든 소득을 합쳐’ 계산합니다</h2>
+    <p>
+      종합소득세는 한 해 동안 발생한 <strong>이자·배당·사업·근로·연금·기타소득</strong>을 모두 합산해 하나의 세율표로 계산합니다.
+      프리랜서 외주비(사업소득)와 회사 월급(근로소득)을 동시에 받았다면 두 소득을 합쳐 신고해야 하며,
+      이때 세율이 높아져 예상보다 세금이 커질 수 있습니다. 신고 기간은 매년 <strong>5월 1일~5월 31일</strong>입니다.
+    </p>
+    <div class="formula">
+      소득금액 = 총수입 − 필요경비<br>
+      과세표준 = 소득금액 − 소득공제<br>
+      산출세액 = 과세표준 × 세율 − 누진공제<br>
+      결정세액 = 산출세액 − 세액공제<br>
+      총 납부세액 = 결정세액 + 지방소득세(10%)
+    </div>
+
+    <h2>2026년 종합소득세율과 누진공제</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>과세표준</th><th class="num">세율</th><th class="num">누진공제</th><th>계산식</th></tr></thead>
+        <tbody id="bracket-body">
+          <tr data-row="0"><td>1,400만원 이하</td><td class="num">6%</td><td class="num">0원</td><td>과세표준 × 6%</td></tr>
+          <tr data-row="1"><td>1,400만~5,000만원</td><td class="num">15%</td><td class="num">126만원</td><td>과세표준 × 15% − 126만</td></tr>
+          <tr data-row="2"><td>5,000만~8,800만원</td><td class="num">24%</td><td class="num">576만원</td><td>과세표준 × 24% − 576만</td></tr>
+          <tr data-row="3"><td>8,800만~1억5,000만원</td><td class="num">35%</td><td class="num">1,544만원</td><td>과세표준 × 35% − 1,544만</td></tr>
+          <tr data-row="4"><td>1억5,000만~3억원</td><td class="num">38%</td><td class="num">1,994만원</td><td>과세표준 × 38% − 1,994만</td></tr>
+          <tr data-row="5"><td>3억~5억원</td><td class="num">40%</td><td class="num">2,594만원</td><td>과세표준 × 40% − 2,594만</td></tr>
+          <tr data-row="6"><td>5억~10억원</td><td class="num">42%</td><td class="num">3,594만원</td><td>과세표준 × 42% − 3,594만</td></tr>
+          <tr data-row="7"><td>10억원 초과</td><td class="num">45%</td><td class="num">6,594만원</td><td>과세표준 × 45% − 6,594만</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">출처: 소득세법 제55조 (2026년 시행). 계산 결과의 내 구간이 표에서 강조됩니다.</p>
+    <p>
+      누진공제는 “구간을 넘는 순간 세금이 확 뛰는 것처럼 보이는 문제”를 없애기 위한 장치입니다.
+      과세표준 5,000만원일 때 15%를 전액에 곱하면 750만원이지만, 실제로는 1,400만원까지 6%, 나머지 3,600만원에 15%를 적용해
+      84만 + 540만 = 624만원입니다. 750만 − 624만 = 126만원이 누진공제입니다.
+    </p>
+
+    <h2>소득공제와 세액공제는 다릅니다</h2>
+    <ul>
+      <li><strong>소득공제</strong>: 과세표준 자체를 줄입니다. 예를 들어 소득공제 100만원은 내 세율만큼(6~45%) 세금을 줄입니다.</li>
+      <li><strong>세액공제</strong>: 산출된 세금에서 직접 뺍니다. 세액공제 100만원은 세금을 정확히 100만원 줄입니다.</li>
+    </ul>
+    <p>
+      그래서 고소득자에게는 소득공제보다 세액공제가, 저소득자에게는 소득공제가 상대적으로 유리할 수 있습니다.
+      다만 대부분의 공제는 대상과 한도가 정해져 있어, 무조건 많이 넣는다고 세금이 0이 되지는 않습니다.
+    </p>
+
+    <h3>프리랜서가 놓치기 쉬운 공제</h3>
+    <div class="tip">
+      <p><strong>노란우산공제</strong>: 소기업·소상공인 공제로 연 최대 500만원(사업소득 규모에 따라)까지 소득공제됩니다. 중도 해지 시 환수되지만, 폐업·노후 대비와 절세를 동시에 노릴 수 있습니다.</p>
+      <p><strong>연금계좌 세액공제</strong>: 연금저축·IRP 납입액의 12~15%를 세액공제(최대 900만원 납입 기준 148.5만원).</p>
+      <p><strong>월세 세액공제</strong>: 무주택 세대주가 국민주택규모 이하 주택에 월세를 냈다면 연 750만원 한도로 15~17% 공제.</p>
+    </div>
+
+    <h2>실효세율과 한계세율</h2>
+    <p>
+      <strong>한계세율</strong>은 소득이 1원 더 늘 때 적용되는 세율(예: 15%)이고,
+      <strong>실효세율</strong>은 총수입 대비 실제로 낸 세금 비율입니다. 과세표준 2,850만원, 총 납부 324만원이면 실효세율은 6.5%입니다.
+      “내 세율이 15%라던데 왜 6.5%만 냈지?”라는 의문은 누진구조와 공제 때문입니다.
+      견적·연봉 협상에서는 한계세율이, 생활비 계획에서는 실효세율이 더 유용합니다.
+    </p>
+
+    <h2>신고하지 않으면 어떻게 되나요</h2>
+    <div class="warn">
+      <p><strong>무신고 가산세</strong>: 납부할 세액의 20%(부정행위는 40%)가 붙고, 납부지연가산세가 매일 더해집니다. 3.3% 원천징수를 당했다면 이미 일부를 낸 것이므로 그만큼은 차감됩니다.</p>
+      <p><strong>환급도 신고해야 받습니다</strong>: 원천징수로 더 낸 세금은 신고하지 않으면 돌려받지 못합니다. 소득이 적어 세금이 0원이어도 신고하면 환급받을 수 있습니다.</p>
+      <p><strong>성실신고 확인</strong>: 사업소득이 일정 규모를 넘으면 성실신고확인 대상이 되어 세무대리인의 확인을 받아야 합니다. 기준은 업종·소득에 따라 다릅니다.</p>
+    </div>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>프리랜서인데 5월에 꼭 신고해야 하나요?</summary>
+        <div class="faq-body"><p>사업소득이 있으면 원칙적으로 신고해야 합니다. 다만 연간 사업소득이 일정 금액 이하이거나 근로소득만 있는 경우 등은 간소화 서비스로 대체될 수 있습니다. 3.3% 원천징수된 소득이 있다면 환급을 위해 신고하는 것이 유리한 경우가 많습니다.</p></div>
+      </details>
+      <details>
+        <summary>필요경비는 얼마까지 인정되나요?</summary>
+        <div class="faq-body"><p>업종별 단순경비율·기준경비율 또는 실제 증빙 경비로 인정됩니다. 다만 경비율을 적용해도 최저한세가 있어 세금이 완전히 0이 되지는 않습니다. 장부 기장 시에는 사업과 관련된 지출임을 증빙해야 하며, 가사 경비와 구분되어야 합니다.</p></div>
+      </details>
+      <details>
+        <summary>중간예납을 했는데 또 내야 하나요?</summary>
+        <div class="faq-body"><p>5월에 전년도 세액의 일부를 중간예납으로 냈다면, 다음 해 5월 신고 때 그 금액이 기납부세액으로 차감됩니다. 계산기의 결과에서 기납부세액을 빼면 실제 추가 납부액을 알 수 있습니다. 홈택스 ‘나의 납세내역’에서 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>근로소득과 사업소득이 함께 있으면 어떻게 되나요?</summary>
+        <div class="faq-body"><p>두 소득을 합산해 종합소득세를 신고합니다. 회사에서 연말정산을 했더라도 사업소득이 있으면 5월에 합산 신고해야 하며, 이때 세율이 올라 세금이 늘 수 있습니다. 근로소득공제는 근로소득에만 적용되고, 사업소득에는 필요경비가 적용됩니다.</p></div>
+      </details>
+      <details>
+        <summary>계산 결과와 홈택스 결과가 다른 이유는?</summary>
+        <div class="faq-body"><p>이 계산기는 필요경비·기본공제·입력한 소득공제·세액공제만 반영한 단순 모델입니다. 실제로는 ① 업종별 경비율과 최저한세, ② 각종 소득공제의 요건과 한도, ③ 세액공제의 대상·한도, ④ 기납부세액·중간예납, ⑤ 감면·특례가 모두 적용됩니다. 최종 금액은 홈택스 모의계산이나 세무 전문가 확인을 기준으로 하세요.</p></div>
+      </details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>함께 쓰면 좋은 계산기</h2>
+    <div class="related-grid">
+      <a class="related-item" href="freelancer-tax.html"><strong>프리랜서 3.3%</strong><span>원천징수와 5월 정산</span></a>
+      <a class="related-item" href="salary-calculator.html"><strong>연봉 실수령액</strong><span>근로소득 공제 구조</span></a>
+      <a class="related-item" href="vat-invoice.html"><strong>부가세·세금계산서</strong><span>사업자의 또 다른 세금</span></a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("calc-form");
+
+  function kind() {
+    var el = form.querySelector('input[name="kind"]:checked');
+    return el ? el.value : "business";
+  }
+
+  function calc() {
+    var gross = CL.val("gross");
+    var isWork = kind() === "work";
+    var expense = isWork ? CL.earnedIncomeDeduction(gross) : Math.min(CL.val("expense"), gross);
+    var income = Math.max(0, gross - expense);
+    var family = Math.max(1, CL.val("family") || 1);
+    var basic = 1500000 * family;
+    var otherDed = CL.val("other-ded");
+    var deductions = basic + otherDed;
+    var base = Math.max(0, income - deductions);
+    var calcTax = CL.incomeTax(base);
+    var credits = Math.min(CL.val("credit"), calcTax);
+    var decided = Math.max(0, calcTax - credits);
+    var local = decided * 0.1;
+    var total = decided + local;
+    var effective = gross > 0 ? total / gross * 100 : 0;
+    var marginal = CL.marginalRate(base) * 100;
+
+    document.getElementById("tax-big").innerHTML = CL.fmt(total) + "<em>원</em>";
+    document.getElementById("tax-sub").textContent =
+      "과세표준 " + CL.won(base) + " · 실효세율 " + CL.pct(effective, 1);
+
+    var badge = document.getElementById("rate-badge");
+    badge.textContent = "한계세율 " + marginal + "% 구간";
+    badge.classList.remove("neg");
+
+    document.getElementById("r-gross").textContent = CL.won(gross);
+    document.getElementById("r-expense").textContent = CL.won(expense) + (isWork ? " (근로소득공제)" : "");
+    document.getElementById("r-income").textContent = CL.won(income);
+    document.getElementById("r-ded").textContent = CL.won(deductions);
+    document.getElementById("r-base").textContent = CL.won(base);
+    document.getElementById("r-calctax").textContent = CL.won(calcTax);
+    document.getElementById("r-credit").textContent = "-" + CL.won(credits);
+    document.getElementById("r-decided").textContent = CL.won(decided);
+    document.getElementById("r-local").textContent = CL.won(local);
+    document.getElementById("r-total").textContent = CL.won(total);
+    document.getElementById("r-effective").textContent = CL.pct(effective, 1);
+
+    // 구간 강조
+    var idx = CL.BRACKETS.findIndex(function (b) { return base <= b.upTo; });
+    document.querySelectorAll("#bracket-body tr").forEach(function (tr) {
+      var on = Number(tr.dataset.row) === idx;
+      tr.style.background = on ? "#eff4ff" : "";
+      tr.style.fontWeight = on ? "800" : "";
+    });
+
+    // 근로소득이면 필요경비 입력칸 비활성
+    var ef = document.getElementById("expense-field");
+    ef.style.opacity = isWork ? ".45" : "1";
+    document.getElementById("expense").disabled = isWork;
+    document.getElementById("expense").setAttribute("aria-disabled", isWork ? "true" : "false");
+  }
+
+  form.addEventListener("input", calc);
+  form.addEventListener("change", calc);
+  document.getElementById("reset").addEventListener("click", function () {
+    document.getElementById("gross").value = "50,000,000";
+    document.getElementById("expense").value = "20,000,000";
+    document.getElementById("family").value = "1";
+    document.getElementById("other-ded").value = "0";
+    document.getElementById("credit").value = "70,000";
+    form.querySelector('input[name="kind"][value="business"]').checked = true;
+    calc();
+    CL.toast("초기화했어요");
+  });
+  calc();
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">계</span>
+          <span>계산기랩<small>CalcLab</small></span>
+        </a>
+        <p>프리랜서·직장인·1인 사업자를 위한 세금·급여·사업 계산기를 직접 만들고 검증합니다. 모든 계산은 브라우저에서만 이뤄지며 입력값을 서버로 보내지 않습니다.</p>
+      </div>
+      <div>
+        <h4>계산기</h4>
+        <ul>
+        <li><a href="../tools/freelancer-tax.html">프리랜서 3.3% 계산기</a></li>
+        <li><a href="../tools/salary-calculator.html">연봉 실수령액 계산기</a></li>
+        <li><a href="../tools/vat-invoice.html">부가세·세금계산서</a></li>
+        <li><a href="../tools/severance-pay.html">퇴직금·연차수당</a></li>
+        <li><a href="../tools/loan-dsr.html">대출 이자·DSR</a></li>
+        <li><a href="../tools/project-rate.html">프로젝트 견적</a></li>
+        <li><a href="../tools/income-tax.html">종합소득세</a></li>
+        <li><a href="../tools/rental-yield.html">임대 수익률</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="../about.html">사이트 소개</a></li>
+          <li><a href="../contact.html">문의하기</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../index.html#guide">계산 가이드</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>운영</h4>
+        <ul>
+          <li><a href="../about.html#standard">계산 기준</a></li>
+          <li><a href="../about.html#sources">자료 출처</a></li>
+          <li><a href="../contact.html">오류 제보</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      계산기랩의 모든 계산 결과는 입력값과 공개된 세율·요율을 바탕으로 한 <strong>참고용 추정치</strong>입니다.
+      개인의 소득공제·세액공제, 사업장 조건, 금융기관 심사에 따라 실제 금액과 달라질 수 있으며,
+      세무·법률·금융 자문을 대신하지 않습니다. 정확한 금액은 국세청 홈택스, 근로복지공단, 거래 금융기관 또는 세무 전문가에게 확인하세요.
+    </p>
+    <div class="footer-bottom">
+      <span>© 2026 계산기랩(CalcLab). All rights reserved.</span>
+      <span>본 사이트는 Google AdSense 광고를 게재하며, 광고 수익으로 운영됩니다.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

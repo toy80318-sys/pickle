@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>부동산 임대수익률 계산기 — 실질 수익률·전월세전환율 (계산기랩)</title>
+  <meta name="description" content="매입가, 보증금, 월세, 대출 조건으로 표면 수익률과 투입자본 기준 실질 수익률을 계산합니다. 공실률·대출이자·취득비용을 반영한 실제 수익을 확인하세요.">
+  <meta name="author" content="계산기랩 편집팀">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://toy80318-sys.github.io/tools/rental-yield.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="계산기랩">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="부동산 임대수익률 계산기 — 실질 수익률·전월세전환율 (계산기랩)">
+  <meta property="og:description" content="매입가, 보증금, 월세, 대출 조건으로 표면 수익률과 투입자본 기준 실질 수익률을 계산합니다. 공실률·대출이자·취득비용을 반영한 실제 수익을 확인하세요.">
+  <meta property="og:url" content="https://toy80318-sys.github.io/tools/rental-yield.html">
+  <meta property="og:image" content="https://toy80318-sys.github.io/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="google-adsense-account" content="ca-pub-1613656601514638">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1613656601514638" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://toy80318-sys.github.io/"},{"@type":"ListItem","position":2,"name":"임대 수익률 계산기","item":"https://toy80318-sys.github.io/tools/rental-yield.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"부동산 임대수익률 계산기","url":"https://toy80318-sys.github.io/tools/rental-yield.html","applicationCategory":"FinanceApplication","operatingSystem":"Any (웹 브라우저)","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isAccessibleForFree":true,"provider":{"@type":"Organization","name":"계산기랩"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="계산기랩 홈">
+      <span class="brand-mark" aria-hidden="true">계</span>
+      <span>계산기랩<small>CalcLab · 2026 기준</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-controls="site-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="../index.html">전체 계산기</a><a href="../index.html?cat=tax">세금</a><a href="../index.html?cat=pay">급여·퇴직</a><a href="../index.html?cat=biz">사업자</a><a href="../index.html?cat=home" class="is-active">부동산·대출</a><a href="../about.html">사이트 소개</a>
+      <a class="nav-cta" href="../index.html#tools">계산기 찾기</a>
+    </nav>
+  </div>
+</header>
+<main id="main"><div class="container">
+  <nav class="crumbs" aria-label="현재 위치">
+    <a href="../index.html">홈</a><span class="sep">›</span>
+    <a href="../index.html#tools">계산기</a><span class="sep">›</span>
+    <span aria-current="page">임대 수익률</span>
+  </nav>
+
+  <div class="page-head">
+    <h1>부동산 임대수익률 계산기</h1>
+    <p class="lede">
+      월세 150만원짜리 빌라가 정말 수익이 날까요? 매입가·보증금·대출·공실률·관리비를 모두 넣어
+      <strong>표면 수익률</strong>과 <strong>내 돈 기준 실질 수익률</strong>을 구분해 계산합니다. 전월세전환율도 함께 확인하세요.
+    </p>
+    <div class="page-meta">
+      <span class="tag">투입자본 기준</span>
+      <span class="tag">대출·공실 반영</span>
+      <span class="tag">최근 업데이트 2026-12-14</span>
+    </div>
+  </div>
+
+  <div class="calc-layout">
+    <section class="calc-card" aria-labelledby="calc-title">
+      <div class="calc-card-head">
+        <h2 id="calc-title">매물 조건</h2>
+        <span class="hint">입력 즉시 계산</span>
+      </div>
+      <div class="calc-body">
+        <form id="calc-form" novalidate>
+          <div class="field">
+            <label for="price">매입가</label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="price" value="500,000,000" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="acq-rate">취득 부대비용 <span class="sub">취득세·법무·중개</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num dec" id="acq-rate" value="4.6" inputmode="decimal" autocomplete="off" style="padding-right:44px">
+              <span class="unit">%</span>
+            </div>
+            <p class="help">주택 취득세는 1~3%, 법무사·중개보수·인테리어를 더하면 3~6% 수준입니다. 조정지역·다주택은 더 높습니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="deposit">보증금 <span class="sub">받는 보증금</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="deposit" value="100,000,000" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rent">월세</label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="rent" value="1,500,000" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="jeonse">전세가 <span class="sub">전월세전환율 계산용</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="jeonse" value="400,000,000" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="loan">대출금액</label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="loan" value="200,000,000" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="loan-rate">대출 금리</label>
+            <div class="input-wrap">
+              <input type="text" class="num dec" id="loan-rate" value="4.5" inputmode="decimal" autocomplete="off" style="padding-right:44px">
+              <span class="unit">%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="vacancy">공실률 <span class="sub">연간</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num dec" id="vacancy" value="5" inputmode="decimal" autocomplete="off" style="padding-right:44px">
+              <span class="unit">%</span>
+            </div>
+            <p class="help">1년 중 비어 있는 기간의 비율입니다. 1개월 공실이면 약 8.3%입니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="opex">연간 관리·수선비 <span class="sub">재산세 포함</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="opex" value="1,200,000" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" id="reset">초기화</button>
+            <button type="button" class="btn" data-copy-result="result">결과 복사</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <aside class="result-card" id="result" aria-live="polite">
+      <div class="result-head">
+        <span class="label">내 돈 기준 실질 수익률</span>
+        <button class="icon-btn" type="button" data-copy-result="result" aria-label="결과 복사" title="결과 복사">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+        </button>
+      </div>
+      <div class="result-main">
+        <div class="big" id="yield-big">3.09<em>%</em></div>
+        <div class="sub" id="yield-sub">연 순수익 6,900,000원 · 투입자본 223,000,000원</div>
+        <div class="result-badge" id="yield-badge">표면 수익률 3.42%</div>
+      </div>
+      <div class="result-rows">
+        <div class="rrow"><span class="k">매입가</span><span class="v" id="r-price">500,000,000원</span></div>
+        <div class="rrow"><span class="k">취득 부대비용</span><span class="v" id="r-acq">23,000,000원</span></div>
+        <div class="rrow"><span class="k">투입자본</span><span class="v" id="r-invest">223,000,000원</span></div>
+        <div class="rrow"><span class="k">연 임대수익</span><span class="v" id="r-rent">17,100,000원</span></div>
+        <div class="rrow minus"><span class="k">대출 이자</span><span class="v" id="r-int">-9,000,000원</span></div>
+        <div class="rrow minus"><span class="k">관리·수선비</span><span class="v" id="r-opex">-1,200,000원</span></div>
+        <div class="rrow total"><span class="k">연 순수익</span><span class="v" id="r-net">6,900,000원</span></div>
+        <div class="rrow"><span class="k">표면 수익률</span><span class="v" id="r-surface">3.42%</span></div>
+        <div class="rrow"><span class="k">실질 수익률</span><span class="v" id="r-real">3.09%</span></div>
+        <div class="rrow"><span class="k">전월세전환율</span><span class="v" id="r-conv">6.0%</span></div>
+        <div class="rrow"><span class="k">월 현금흐름</span><span class="v" id="r-cash">775,000원</span></div>
+      </div>
+      <div class="result-foot">
+        <button class="btn" type="button" data-copy-result="result">결과 복사하기</button>
+      </div>
+      <p class="result-note">※ 임대소득세, 보유세 증가, 금리 변동은 반영하지 않았습니다. 세후 수익은 별도로 계산하세요.</p>
+    </aside>
+  </div>
+
+  <article class="article" id="guide" style="margin-top:28px">
+    <h2>수익률은 세 가지로 나눠 봐야 합니다</h2>
+    <p>
+      부동산 광고에 적힌 “수익률 4%”는 대개 <strong>표면 수익률</strong>입니다. 연 월세 수입을 매입가로 나눈 값으로,
+      대출 이자·공실·관리비·세금이 빠지지 않은 숫자입니다. 실제 내 통장에 남는 돈을 보려면 <strong>실질 수익률</strong>을 봐야 합니다.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>구분</th><th>계산식</th><th>의미</th></tr></thead>
+        <tbody>
+          <tr><td>표면 수익률</td><td>연 월세 ÷ 매입가</td><td>광고에 주로 쓰이는 숫자</td></tr>
+          <tr><td>실질 수익률</td><td>연 순수익 ÷ 투입자본</td><td>대출·공실·비용 반영, 내 돈 기준</td></tr>
+          <tr><td>전월세전환율</td><td>연 월세 ÷ (전세가 − 보증금)</td><td>보증금을 월세로 바꿀 때의 이율</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      투입자본은 <strong>매입가 + 취득 부대비용 − 보증금 − 대출금</strong>입니다. 보증금과 대출로 마련한 돈은 내 돈이 아니므로,
+      수익률을 계산할 때 분모에서 빼야 합니다. 대출을 많이 쓸수록 투입자본이 줄어 수익률이 높아 보이는 <strong>레버리지 효과</strong>가 생기지만,
+      그만큼 금리 상승과 공실에 취약해집니다.
+    </p>
+    <div class="note">
+      <p><strong>레버리지 판단 기준</strong>: 실질 수익률이 대출 금리보다 낮으면, 빌린 돈으로 손해를 보는 구조입니다. 예를 들어 대출 금리 4.5%인데 실질 수익률이 3.1%라면, 대출을 줄이는 것이 수익률을 높입니다. 다만 시세 상승 기대를 함께 보는 경우도 있으니, 임대 수익만으로 판단하지 마세요.</p>
+    </div>
+
+    <h2>계산에 꼭 넣어야 하는 비용</h2>
+    <ul>
+      <li><strong>취득 부대비용</strong>: 취득세, 지방교육세, 농특세, 법무사 비용, 중개보수, 인테리어. 매입가의 3~6%를 잡습니다.</li>
+      <li><strong>공실</strong>: 세입자가 나간 뒤 새 세입자를 구하는 기간입니다. 1개월 공실이면 연 8.3%의 수입이 사라집니다.</li>
+      <li><strong>관리·수선비</strong>: 공용전기·청소·엘리베이터 유지비, 보일러·누수 수리, 도배·장판 교체. 노후 건물일수록 커집니다.</li>
+      <li><strong>보유세</strong>: 재산세, 종합부동산세(일정 기준 초과), 임대소득세.</li>
+      <li><strong>대출 이자</strong>: 원리금균등이면 초기 이자 비중이 큽니다. 계산기는 이자만 반영합니다.</li>
+    </ul>
+
+    <h2>전월세전환율, 이 숫자가 이상하면 조심하세요</h2>
+    <p>
+      전월세전환율은 보증금을 줄이는 대신 월세를 올릴 때 적용되는 비율입니다.
+      <strong>연 월세 ÷ (전세가 − 보증금) × 100</strong>으로 계산합니다.
+      전세가 4억원, 보증금 1억원, 월세 150만원이면 1,800만원 ÷ 3억원 = 6.0%입니다.
+    </p>
+    <p>
+      이 비율이 시중 금리보다 지나치게 높으면, 임차인 입장에서는 보증금을 줄이는 대신 비싼 이자를 내는 셈입니다.
+      반대로 임대인 입장에서는 보증금을 돌려주는 대신 높은 월세 수익을 얻습니다.
+      법정 전환율 상한은 기준금리와 연동해 정해지므로, 계약 전에 최신 기준을 확인하세요.
+    </p>
+
+    <h3>예시로 확인하기</h3>
+    <div class="example-box">
+      <h4>예시 — 5억원 빌라, 보증금 1억, 월세 150만, 대출 2억(4.5%)</h4>
+      <p>취득비용 4.6% = 2,300만원 → 투입자본 5억 + 2,300만 − 1억 − 2억 = 2억 2,300만원</p>
+      <p>연 임대수익 1,800만원 × (1 − 공실 5%) = 1,710만원. 대출이자 900만원, 관리비 120만원 차감 → 순수익 690만원</p>
+      <p>표면 수익률 3.42%, <strong>실질 수익률 3.09%</strong>. 대출 금리 4.5%보다 낮아, 레버리지가 오히려 수익을 깎는 구조입니다.</p>
+    </div>
+    <div class="example-box">
+      <h4>예시 — 대출 없이 같은 조건</h4>
+      <p>투입자본 5억 2,300만 − 1억 = 4억 2,300만원, 순수익 1,590만원 → 실질 수익률 3.76%. 대출을 끼면 수익률이 낮아지고, 대출을 줄이면 올라갑니다.</p>
+    </div>
+
+    <h2>주의할 점</h2>
+    <div class="warn">
+      <p><strong>임대소득세</strong>: 주택임대소득이 연 2,000만원을 넘으면 종합과세되고, 그 이하라도 분리과세로 신고해야 합니다. 계산기의 순수익은 세전입니다.</p>
+      <p><strong>보증금 반환 의무</strong>: 보증금은 내 돈이 아니라 언젠가 돌려줄 돈입니다. 보증금을 다른 곳에 묶어 두면 만기에 현금이 부족해질 수 있습니다.</p>
+      <p><strong>금리 변동</strong>: 변동금리 대출은 금리가 오르면 이자가 늘어 실질 수익률이 급격히 낮아집니다. 스트레스 테스트로 금리 +1~2%p 상황을 가정해 보세요.</p>
+    </div>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>수익률 몇 %면 좋은 매물인가요?</summary>
+        <div class="faq-body"><p>절대 기준은 없지만, 대출 금리와 시중 금리보다 높아야 레버리지가 의미 있습니다. 서울 소형 아파트는 2~3%, 지방·상가는 5~8% 수준으로 거래됩니다. 수익률이 높을수록 공실 위험·노후화·관리 난이도가 큰 경우가 많으므로, 수익률과 위험을 함께 보세요.</p></div>
+      </details>
+      <details>
+        <summary>표면 수익률과 실질 수익률 중 무엇을 봐야 하나요?</summary>
+        <div class="faq-body"><p>투자 판단은 실질 수익률로 하세요. 표면 수익률은 대출 이자·공실·관리비를 빼지 않아 실제보다 높게 보입니다. 다만 매물을 빠르게 비교할 때는 표면 수익률이 편리하므로, 후보를 좁힌 뒤 실질 수익률로 검증하는 방식이 좋습니다.</p></div>
+      </details>
+      <details>
+        <summary>공실률은 얼마로 잡아야 하나요?</summary>
+        <div class="faq-body"><p>보수적으로 연 1개월(8.3%)을 기본으로 잡는 경우가 많습니다. 역세권 소형주택은 3~5%, 지방·상가는 10~20%까지도 봅니다. 세입자가 나간 뒤 인테리어·모집 기간을 고려해 현실적으로 잡으세요.</p></div>
+      </details>
+      <details>
+        <summary>전월세전환율이 높으면 임대인에게 유리한가요?</summary>
+        <div class="faq-body"><p>임대인은 보증금을 돌려주는 대신 높은 월세 수익을 얻으므로 유리할 수 있습니다. 반대로 임차인은 보증금을 낮추는 대신 높은 이자를 부담합니다. 법정 상한을 넘는 전환율은 효력이 제한될 수 있으니, 계약 전 최신 기준을 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>대출을 많이 받으면 수익률이 좋아지나요?</summary>
+        <div class="faq-body"><p>투입자본이 줄어 수익률은 높아 보이지만, 대출 이자가 임대수익을 잠식합니다. 실질 수익률이 대출 금리보다 낮으면 레버리지는 손실을 키웁니다. 금리 상승·공실·보증금 반환까지 감당할 수 있는 범위에서 대출을 정하세요.</p></div>
+      </details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>함께 쓰면 좋은 계산기</h2>
+    <div class="related-grid">
+      <a class="related-item" href="loan-dsr.html"><strong>대출 이자·DSR</strong><span>상환 스케줄과 DSR 판정</span></a>
+      <a class="related-item" href="income-tax.html"><strong>종합소득세</strong><span>임대소득 합산 신고</span></a>
+      <a class="related-item" href="vat-invoice.html"><strong>부가세·세금계산서</strong><span>상가 임대의 부가세</span></a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("calc-form");
+
+  function num(id) {
+    return CL.int(document.getElementById(id).value.replace(",", "."));
+  }
+
+  function calc() {
+    var price = CL.val("price");
+    var acq = price * Math.max(0, num("acq-rate")) / 100;
+    var deposit = CL.val("deposit");
+    var rent = CL.val("rent");
+    var jeonse = CL.val("jeonse");
+    var loan = CL.val("loan");
+    var loanRate = num("loan-rate") / 100;
+    var vacancy = Math.min(100, Math.max(0, num("vacancy"))) / 100;
+    var opex = CL.val("opex");
+
+    var invested = price + acq - deposit - loan;
+    var annualRent = rent * 12 * (1 - vacancy);
+    var interest = loan * loanRate;
+    var netIncome = annualRent - interest - opex;
+    var surface = price > 0 ? annualRent / price * 100 : 0;
+    var real = invested > 0 ? netIncome / invested * 100 : 0;
+    var conv = (jeonse - deposit) > 0 ? rent * 12 / (jeonse - deposit) * 100 : 0;
+    var cash = annualRent / 12 - interest / 12 - opex / 12;
+
+    document.getElementById("yield-big").innerHTML = (Math.round(real * 100) / 100).toFixed(2) + "<em>%</em>";
+    document.getElementById("yield-sub").textContent =
+      "연 순수익 " + CL.won(netIncome) + " · 투입자본 " + CL.won(invested);
+    document.getElementById("yield-badge").textContent = "표면 수익률 " + CL.pct(surface, 2);
+
+    document.getElementById("r-price").textContent = CL.won(price);
+    document.getElementById("r-acq").textContent = CL.won(acq);
+    document.getElementById("r-invest").textContent = CL.won(invested);
+    document.getElementById("r-rent").textContent = CL.won(annualRent);
+    document.getElementById("r-int").textContent = "-" + CL.won(interest);
+    document.getElementById("r-opex").textContent = "-" + CL.won(opex);
+    document.getElementById("r-net").textContent = CL.won(netIncome);
+    document.getElementById("r-surface").textContent = CL.pct(surface, 2);
+    document.getElementById("r-real").textContent = CL.pct(real, 2);
+    document.getElementById("r-conv").textContent = CL.pct(conv, 2);
+    document.getElementById("r-cash").textContent = CL.won(cash);
+  }
+
+  form.addEventListener("input", calc);
+  form.addEventListener("change", calc);
+  document.getElementById("reset").addEventListener("click", function () {
+    document.getElementById("price").value = "500,000,000";
+    document.getElementById("acq-rate").value = "4.6";
+    document.getElementById("deposit").value = "100,000,000";
+    document.getElementById("rent").value = "1,500,000";
+    document.getElementById("jeonse").value = "400,000,000";
+    document.getElementById("loan").value = "200,000,000";
+    document.getElementById("loan-rate").value = "4.5";
+    document.getElementById("vacancy").value = "5";
+    document.getElementById("opex").value = "1,200,000";
+    calc();
+    CL.toast("초기화했어요");
+  });
+  calc();
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">계</span>
+          <span>계산기랩<small>CalcLab</small></span>
+        </a>
+        <p>프리랜서·직장인·1인 사업자를 위한 세금·급여·사업 계산기를 직접 만들고 검증합니다. 모든 계산은 브라우저에서만 이뤄지며 입력값을 서버로 보내지 않습니다.</p>
+      </div>
+      <div>
+        <h4>계산기</h4>
+        <ul>
+        <li><a href="../tools/freelancer-tax.html">프리랜서 3.3% 계산기</a></li>
+        <li><a href="../tools/salary-calculator.html">연봉 실수령액 계산기</a></li>
+        <li><a href="../tools/vat-invoice.html">부가세·세금계산서</a></li>
+        <li><a href="../tools/severance-pay.html">퇴직금·연차수당</a></li>
+        <li><a href="../tools/loan-dsr.html">대출 이자·DSR</a></li>
+        <li><a href="../tools/project-rate.html">프로젝트 견적</a></li>
+        <li><a href="../tools/income-tax.html">종합소득세</a></li>
+        <li><a href="../tools/rental-yield.html">임대 수익률</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="../about.html">사이트 소개</a></li>
+          <li><a href="../contact.html">문의하기</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../index.html#guide">계산 가이드</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>운영</h4>
+        <ul>
+          <li><a href="../about.html#standard">계산 기준</a></li>
+          <li><a href="../about.html#sources">자료 출처</a></li>
+          <li><a href="../contact.html">오류 제보</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      계산기랩의 모든 계산 결과는 입력값과 공개된 세율·요율을 바탕으로 한 <strong>참고용 추정치</strong>입니다.
+      개인의 소득공제·세액공제, 사업장 조건, 금융기관 심사에 따라 실제 금액과 달라질 수 있으며,
+      세무·법률·금융 자문을 대신하지 않습니다. 정확한 금액은 국세청 홈택스, 근로복지공단, 거래 금융기관 또는 세무 전문가에게 확인하세요.
+    </p>
+    <div class="footer-bottom">
+      <span>© 2026 계산기랩(CalcLab). All rights reserved.</span>
+      <span>본 사이트는 Google AdSense 광고를 게재하며, 광고 수익으로 운영됩니다.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

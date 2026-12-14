@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>대출 이자 계산기 — 원리금균등·원금균등·만기일시 + DSR (계산기랩)</title>
+  <meta name="description" content="대출 원금과 금리, 기간을 넣으면 월 상환액과 총 이자, 전체 상환 스케줄을 계산합니다. 상환 방식 3가지 비교와 DSR 40% 규제 판정까지 한 번에.">
+  <meta name="author" content="계산기랩 편집팀">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://toy80318-sys.github.io/tools/loan-dsr.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="계산기랩">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="대출 이자 계산기 — 원리금균등·원금균등·만기일시 + DSR (계산기랩)">
+  <meta property="og:description" content="대출 원금과 금리, 기간을 넣으면 월 상환액과 총 이자, 전체 상환 스케줄을 계산합니다. 상환 방식 3가지 비교와 DSR 40% 규제 판정까지 한 번에.">
+  <meta property="og:url" content="https://toy80318-sys.github.io/tools/loan-dsr.html">
+  <meta property="og:image" content="https://toy80318-sys.github.io/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="google-adsense-account" content="ca-pub-1613656601514638">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1613656601514638" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://toy80318-sys.github.io/"},{"@type":"ListItem","position":2,"name":"대출 이자·DSR 계산기","item":"https://toy80318-sys.github.io/tools/loan-dsr.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"대출 이자 계산기","url":"https://toy80318-sys.github.io/tools/loan-dsr.html","applicationCategory":"FinanceApplication","operatingSystem":"Any (웹 브라우저)","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isAccessibleForFree":true,"provider":{"@type":"Organization","name":"계산기랩"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="계산기랩 홈">
+      <span class="brand-mark" aria-hidden="true">계</span>
+      <span>계산기랩<small>CalcLab · 2026 기준</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-controls="site-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="../index.html">전체 계산기</a><a href="../index.html?cat=tax">세금</a><a href="../index.html?cat=pay">급여·퇴직</a><a href="../index.html?cat=biz">사업자</a><a href="../index.html?cat=home" class="is-active">부동산·대출</a><a href="../about.html">사이트 소개</a>
+      <a class="nav-cta" href="../index.html#tools">계산기 찾기</a>
+    </nav>
+  </div>
+</header>
+<main id="main"><div class="container">
+  <nav class="crumbs" aria-label="현재 위치">
+    <a href="../index.html">홈</a><span class="sep">›</span>
+    <a href="../index.html#tools">계산기</a><span class="sep">›</span>
+    <span aria-current="page">대출 이자·DSR</span>
+  </nav>
+
+  <div class="page-head">
+    <h1>대출 이자·DSR 계산기</h1>
+    <p class="lede">
+      같은 금리, 같은 기간이라도 <strong>상환 방식</strong>에 따라 총 이자가 수백만원 달라집니다.
+      원리금균등·원금균등·만기일시의 월 상환액과 전체 스케줄을 계산하고, 내 소득으로 <strong>DSR 40%</strong>를 넘는지 판정합니다.
+    </p>
+    <div class="page-meta">
+      <span class="tag">상환 방식 3종</span>
+      <span class="tag">전체 스케줄 표</span>
+      <span class="tag">최근 업데이트 2026-12-14</span>
+    </div>
+  </div>
+
+  <div class="calc-layout">
+    <section class="calc-card" aria-labelledby="calc-title">
+      <div class="calc-card-head">
+        <h2 id="calc-title">대출 조건</h2>
+        <span class="hint">입력 즉시 계산</span>
+      </div>
+      <div class="calc-body">
+        <form id="calc-form" novalidate>
+          <div class="field">
+            <label for="principal">대출 원금</label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="principal" value="300,000,000" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="rate">연 이율</label>
+            <div class="input-wrap">
+              <input type="text" class="num dec" id="rate" value="4.5" inputmode="decimal" autocomplete="off" style="padding-right:44px">
+              <span class="unit">%</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="years">대출 기간</label>
+            <div class="input-wrap">
+              <input type="text" class="num dec" id="years" value="30" inputmode="decimal" autocomplete="off" style="padding-right:44px">
+              <span class="unit">년</span>
+            </div>
+            <p class="help">6개월은 0.5로 입력하세요. 최대 50년(600개월)까지 계산합니다.</p>
+          </div>
+
+          <div class="field">
+            <span class="label">상환 방식</span>
+            <div class="seg">
+              <label><input type="radio" name="method" value="equal" checked><span>원리금균등</span></label>
+              <label><input type="radio" name="method" value="principal"><span>원금균등</span></label>
+              <label><input type="radio" name="method" value="bullet"><span>만기일시</span></label>
+            </div>
+            <p class="help">원리금균등은 매달 같은 금액, 원금균등은 매달 같은 원금, 만기일시는 이자만 내다가 만기에 원금을 갚습니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="income">연소득 <span class="sub">DSR 계산용, 세전</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="income" value="60,000,000" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="other">기타 대출 연 원리금 <span class="sub">선택</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="other" value="0" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <p class="help">신용대출·자동차할부 등 다른 대출의 1년 원리금 상환액 합계입니다.</p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" id="reset">초기화</button>
+            <button type="button" class="btn" data-copy-result="result">결과 복사</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <aside class="result-card" id="result" aria-live="polite">
+      <div class="result-head">
+        <span class="label" id="monthly-label">월 상환액 (원리금균등)</span>
+        <button class="icon-btn" type="button" data-copy-result="result" aria-label="결과 복사" title="결과 복사">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+        </button>
+      </div>
+      <div class="result-main">
+        <div class="big" id="pay-big">1,520,056<em>원</em></div>
+        <div class="sub" id="pay-sub">총 이자 247,220,135원 · 총 상환 547,220,135원</div>
+        <div class="result-badge" id="dsr-badge">DSR 30.4% · 규제 이내</div>
+      </div>
+      <div class="result-rows">
+        <div class="rrow"><span class="k">대출 원금</span><span class="v" id="r-principal">300,000,000원</span></div>
+        <div class="rrow"><span class="k">연 이율 / 기간</span><span class="v" id="r-cond">4.5% / 30년</span></div>
+        <div class="rrow"><span class="k">월 상환액</span><span class="v" id="r-monthly">1,520,056원</span></div>
+        <div class="rrow"><span class="k">총 이자</span><span class="v" id="r-interest">247,220,135원</span></div>
+        <div class="rrow total"><span class="k">총 상환액</span><span class="v" id="r-total">547,220,135원</span></div>
+        <div class="rrow"><span class="k">연간 원리금</span><span class="v" id="r-yearly">18,240,672원</span></div>
+        <div class="rrow"><span class="k">연소득</span><span class="v" id="r-income">60,000,000원</span></div>
+        <div class="rrow"><span class="k">기타 대출</span><span class="v" id="r-other">0원</span></div>
+        <div class="rrow total"><span class="k">DSR</span><span class="v" id="r-dsr">30.4%</span></div>
+      </div>
+      <div class="result-foot">
+        <button class="btn" type="button" id="toggle-schedule">전체 상환 스케줄 보기</button>
+      </div>
+      <p class="result-note">※ 실제 심사에서는 스트레스 금리 가산, 신용점수, 담보가치가 함께 반영됩니다.</p>
+    </aside>
+  </div>
+
+  <div class="schedule-box" id="schedule">
+    <div class="calc-card">
+      <div class="calc-card-head">
+        <h2>월별 상환 스케줄</h2>
+        <span class="hint" id="schedule-count">360개월</span>
+      </div>
+      <div class="table-wrap scroll-y">
+        <table>
+          <thead>
+            <tr><th>회차</th><th class="num">상환액</th><th class="num">원금</th><th class="num">이자</th><th class="num">남은 원금</th></tr>
+          </thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+      <div class="calc-body" style="padding-top:14px">
+        <p class="table-note" style="margin:0">스케줄은 매월 말 상환, 이자 단리 계산 기준입니다. 금리 변동(변동금리)이나 중도상환은 반영되지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <article class="article" id="guide" style="margin-top:28px">
+    <h2>상환 방식 3가지, 총 이자가 이렇게 달라집니다</h2>
+    <p>
+      대출 상환 방식은 크게 세 가지입니다. 어느 방식을 고르느냐에 따라 매달 나가는 돈과 총 이자가 달라지므로,
+      “금리 몇 %”만 보고 비교하면 손해를 볼 수 있습니다.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>방식</th><th>매달 갚는 돈</th><th class="num">첫 달</th><th class="num">마지막 달</th><th class="num">총 이자</th></tr></thead>
+        <tbody>
+          <tr><td>원리금균등</td><td>원금+이자 합계가 일정</td><td class="num">1,520,056원</td><td class="num">1,520,056원</td><td class="num">약 2.47억원</td></tr>
+          <tr><td>원금균등</td><td>원금은 일정, 이자는 감소</td><td class="num">1,958,333원</td><td class="num">약 838,000원</td><td class="num">약 2.03억원</td></tr>
+          <tr><td>만기일시</td><td>이자만 납부, 만기에 원금</td><td class="num">1,125,000원</td><td class="num">301,125,000원</td><td class="num">약 4.05억원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">3억원, 연 4.5%, 30년 기준. 계산기로 직접 확인해 보세요.</p>
+    <ul>
+      <li><strong>원리금균등</strong>: 매달 같은 금액이 나가서 가계 계획을 세우기 쉽습니다. 초기에는 이자 비중이 크고 원금이 천천히 줄어, 총 이자는 원금균등보다 많습니다.</li>
+      <li><strong>원금균등</strong>: 매달 같은 원금을 갚아 원금이 빨리 줄고 총 이자가 적습니다. 대신 초기 상환 부담이 큽니다.</li>
+      <li><strong>만기일시</strong>: 매달 이자만 내다가 만기에 원금을 한꺼번에 갚습니다. 총 이자가 가장 많고, 만기 시 자금 마련 부담이 큽니다.</li>
+    </ul>
+
+    <h3>원리금균등 상환액 공식</h3>
+    <div class="formula">
+      월 상환액 = 원금 × 월이율 ÷ (1 − (1 + 월이율)^(−개월수))<br>
+      월이율 = 연 이율 ÷ 12
+    </div>
+    <p>
+      예를 들어 3억원, 연 4.5%(월 0.375%), 360개월이면 3억 × 0.00375 ÷ (1 − 1.00375^−360) ≈ 1,520,056원입니다.
+      금리가 0%라면 원금을 개월수로 나눈 값이 됩니다. 계산기는 이 공식을 그대로 쓰고, 원금균등·만기일시는 각각 다른 방식으로 계산합니다.
+    </p>
+
+    <h2>DSR은 ‘내 소득 대비 빚’입니다</h2>
+    <p>
+      DSR(총부채원리금상환비율)은 <strong>모든 대출의 1년 원리금 상환액 ÷ 연소득</strong>입니다.
+      주택담보대출·신용대출·자동차할부·카드론을 모두 합산하며, 은행권은 통상 40%를 넘으면 대출 한도가 줄거나 거절됩니다.
+    </p>
+    <div class="formula">
+      DSR = (해당 대출의 연간 원리금 + 기타 대출의 연간 원리금) ÷ 연소득 × 100
+    </div>
+    <p>
+      예를 들어 연소득 6,000만원이고 연간 원리금이 1,824만원이면 DSR은 30.4%입니다. 여기에 신용대출 연 600만원을 더하면
+      2,424만원 ÷ 6,000만원 = 40.4%로 규제선을 넘습니다. 계산기의 ‘기타 대출 연 원리금’에 다른 대출 상환액을 넣어 확인하세요.
+    </p>
+    <div class="note">
+      <p><strong>스트레스 DSR</strong>: 금융당국은 향후 금리 상승을 가정해 실제 금리에 일정 폭의 ‘스트레스 금리’를 더한 금리로 DSR을 산정하도록 하고 있습니다. 적용 범위와 가산 금리는 대출 종류·지역·시기별로 다르므로, 실제 한도는 은행 심사 결과로 확인해야 합니다.</p>
+    </div>
+
+    <h2>총 이자를 줄이는 현실적인 방법</h2>
+    <ol>
+      <li><strong>기간을 줄입니다.</strong> 30년을 20년으로 줄이면 월 상환액은 늘지만 총 이자는 크게 줄어듭니다.</li>
+      <li><strong>중도상환을 활용합니다.</strong> 중도상환수수료(보통 3년 이내 1% 안팎)와 절감 이자를 비교해, 수수료 면제 기간 이후 상환하는 것이 유리할 수 있습니다.</li>
+      <li><strong>금리를 재협상합니다.</strong> 우대금리 요건(급여이체·카드실적·자동이체)을 채우면 0.1~0.5%p 낮아지기도 합니다. 0.5%p 차이는 3억원 기준 총 이자 수천만원 차이입니다.</li>
+      <li><strong>원금균등으로 갈아탑니다.</strong> 초기 여유가 있다면 원금균등이 총 이자에서 유리합니다.</li>
+    </ol>
+
+    <h2>주의할 점</h2>
+    <div class="warn">
+      <p><strong>변동금리</strong>: 계산기는 입력한 금리가 만기까지 고정된다고 가정합니다. 변동금리라면 금리 상승 시 월 상환액이 늘어납니다.</p>
+      <p><strong>거치기간</strong>: 이자만 내는 거치기간이 있으면 그 기간 동안 원금이 줄지 않아 총 이자가 늘어납니다. 계산기는 거치기간을 반영하지 않습니다.</p>
+      <p><strong>DSR과 LTV는 다릅니다</strong>: LTV는 담보가치 대비 대출금 비율, DSR은 소득 대비 상환 부담 비율입니다. 두 규제를 모두 충족해야 대출이 나옵니다.</p>
+    </div>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>원리금균등과 원금균등 중 뭐가 유리한가요?</summary>
+        <div class="faq-body"><p>총 이자는 원금균등이 적고, 초기 현금 흐름은 원리금균등이 편합니다. 월 상환 여력이 충분하고 총 이자를 줄이고 싶다면 원금균등, 매달 나가는 금액을 일정하게 유지하고 싶다면 원리금균등이 맞습니다. 중도상환 계획이 있다면 원리금균등도 충분히 유리할 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>DSR 40%면 대출이 안 되나요?</summary>
+        <div class="faq-body"><p>DSR 40%는 은행권의 관리 기준으로, 이를 넘으면 한도가 줄거나 심사가 어려워집니다. 다만 실제 심사에서는 스트레스 금리, 신용등급, 담보가치, 기존 대출의 잔액과 상환 방식이 함께 고려됩니다. DSR은 ‘규제선’이지 절대적 거절 기준은 아닙니다.</p></div>
+      </details>
+      <details>
+        <summary>중도상환수수로를 내고 갚는 게 이득인가요?</summary>
+        <div class="faq-body"><p>남은 기간의 이자 절감액이 중도상환수수료보다 크면 이득입니다. 예를 들어 수수료가 1%이고 남은 기간이 10년 이상이라면 대체로 절감액이 더 큽니다. 다만 수수료 면제 기간(3년 경과 등)과 상환 금액에 따라 달라지므로, 금융기관에 모의계산을 요청하세요.</p></div>
+      </details>
+      <details>
+        <summary>만기일시는 어떤 경우에 쓰나요?</summary>
+        <div class="faq-body"><p>매달 이자 부담은 적지만 만기에 원금을 한꺼번에 갚아야 하므로, 만기 시 자금 마련 계획이 확실할 때 적합합니다. 총 이자가 가장 많아 장기 주택담보대출에는 잘 쓰지 않고, 단기 사업자금·브리지론 등에 주로 쓰입니다.</p></div>
+      </details>
+      <details>
+        <summary>금리를 0.1%p 낮추면 얼마나 아끼나요?</summary>
+        <div class="faq-body"><p>3억원 30년 원리금균등 기준으로 연 4.5%에서 4.4%로 낮추면 총 이자가 약 600만원 줄어듭니다. 금액과 기간이 클수록 차이가 커집니다. 계산기에서 이율만 바꿔 비교해 보세요.</p></div>
+      </details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>함께 쓰면 좋은 계산기</h2>
+    <div class="related-grid">
+      <a class="related-item" href="rental-yield.html"><strong>임대 수익률</strong><span>대출 낀 부동산 수익 계산</span></a>
+      <a class="related-item" href="salary-calculator.html"><strong>연봉 실수령액</strong><span>DSR에 넣을 연소득 확인</span></a>
+      <a class="related-item" href="project-rate.html"><strong>프로젝트 견적</strong><span>소득 변동이 큰 1인 사업자</span></a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("calc-form");
+  var scheduleBox = document.getElementById("schedule");
+  var lastSchedule = [];
+
+  function method() {
+    var el = form.querySelector('input[name="method"]:checked');
+    return el ? el.value : "equal";
+  }
+
+  function compute() {
+    var P = CL.val("principal");
+    var annual = CL.int(document.getElementById("rate").value.replace(",", "."));
+    var years = CL.int(document.getElementById("years").value.replace(",", "."));
+    var n = Math.max(1, Math.round(years * 12));
+    if (n > 600) n = 600;
+    var r = annual / 100 / 12;
+    var m = method();
+
+    var rows = [];
+    var totalInterest = 0;
+    var firstPay = 0;
+    var balance = P;
+
+    if (m === "equal") {
+      var basePay = r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
+      firstPay = basePay;
+      for (var i = 0; i < n; i++) {
+        var interest = balance * r;
+        var principal = basePay - interest;
+        var payThis = basePay;
+        if (i === n - 1 || principal > balance) {
+          principal = balance;
+          payThis = principal + interest;
+        }
+        balance -= principal;
+        totalInterest += interest;
+        rows.push([i + 1, payThis, principal, interest, Math.max(0, balance)]);
+      }
+    } else if (m === "principal") {
+      var pPart = P / n;
+      firstPay = pPart + P * r;
+      for (var j = 0; j < n; j++) {
+        var interest2 = balance * r;
+        var principal2 = j === n - 1 ? balance : pPart;
+        var pay2 = principal2 + interest2;
+        balance -= principal2;
+        totalInterest += interest2;
+        rows.push([j + 1, pay2, principal2, interest2, Math.max(0, balance)]);
+      }
+    } else {
+      var monthlyInterest = P * r;
+      firstPay = monthlyInterest;
+      for (var k = 0; k < n; k++) {
+        var isLast = k === n - 1;
+        var principal3 = isLast ? P : 0;
+        var pay3 = monthlyInterest + principal3;
+        totalInterest += monthlyInterest;
+        rows.push([k + 1, pay3, principal3, monthlyInterest, isLast ? 0 : P]);
+      }
+    }
+
+    var totalPay = P + totalInterest;
+    return { P: P, n: n, annual: annual, r: r, m: m, rows: rows, totalInterest: totalInterest, totalPay: totalPay, firstPay: firstPay };
+  }
+
+  function calc() {
+    var res = compute();
+    var income = CL.val("income");
+    var other = CL.val("other");
+    var yearly = res.firstPay * 12;
+    // 원금균등은 매달 줄어들므로 정확한 연간 원리금은 첫 12개월 합계
+    if (res.m === "principal") {
+      yearly = 0;
+      for (var i = 0; i < Math.min(12, res.rows.length); i++) yearly += res.rows[i][1];
+    }
+    var dsr = income > 0 ? (yearly + other) / income * 100 : 0;
+
+    var label = document.getElementById("monthly-label");
+    var big = document.getElementById("pay-big");
+    var sub = document.getElementById("pay-sub");
+    var methodLabel = res.m === "equal" ? "원리금균등" : (res.m === "principal" ? "원금균등" : "만기일시");
+
+    if (res.m === "principal") {
+      label.textContent = "첫 달 상환액 (원금균등)";
+      big.innerHTML = CL.fmt(res.firstPay) + "<em>원</em>";
+      sub.textContent = "마지막 달 " + CL.won(res.rows[res.rows.length - 1][1]) + " · 총 이자 " + CL.won(res.totalInterest);
+    } else if (res.m === "bullet") {
+      label.textContent = "월 이자 (만기일시)";
+      big.innerHTML = CL.fmt(res.firstPay) + "<em>원</em>";
+      sub.textContent = "만기에 원금 " + CL.won(res.P) + " 별도 · 총 이자 " + CL.won(res.totalInterest);
+    } else {
+      label.textContent = "월 상환액 (원리금균등)";
+      big.innerHTML = CL.fmt(res.firstPay) + "<em>원</em>";
+      sub.textContent = "총 이자 " + CL.won(res.totalInterest) + " · 총 상환 " + CL.won(res.totalPay);
+    }
+
+    document.getElementById("r-principal").textContent = CL.won(res.P);
+    document.getElementById("r-cond").textContent = document.getElementById("rate").value + "% / " + (res.n / 12) + "년";
+    document.getElementById("r-monthly").textContent = CL.won(res.firstPay) + (res.m === "equal" ? "" : " (첫 달)");
+    document.getElementById("r-interest").textContent = CL.won(res.totalInterest);
+    document.getElementById("r-total").textContent = CL.won(res.totalPay);
+    document.getElementById("r-yearly").textContent = CL.won(yearly);
+    document.getElementById("r-income").textContent = CL.won(income);
+    document.getElementById("r-other").textContent = CL.won(other);
+    document.getElementById("r-dsr").textContent = income > 0 ? CL.pct(dsr, 1) : "-";
+
+    var badge = document.getElementById("dsr-badge");
+    if (income <= 0) {
+      badge.textContent = "연소득을 입력하세요";
+      badge.classList.remove("neg");
+    } else if (dsr <= 40) {
+      badge.textContent = "DSR " + CL.pct(dsr, 1) + " · 규제 이내";
+      badge.classList.remove("neg");
+    } else {
+      badge.textContent = "DSR " + CL.pct(dsr, 1) + " · 40% 초과";
+      badge.classList.add("neg");
+    }
+
+    lastSchedule = res.rows;
+    if (scheduleBox.classList.contains("is-on")) renderSchedule();
+  }
+
+  function renderSchedule() {
+    var body = document.getElementById("schedule-body");
+    var html = "";
+    for (var i = 0; i < lastSchedule.length; i++) {
+      var r = lastSchedule[i];
+      html += "<tr><td>" + r[0] + "회</td><td class='num'>" + CL.fmt(r[1]) + "</td><td class='num'>" + CL.fmt(r[2]) + "</td><td class='num'>" + CL.fmt(r[3]) + "</td><td class='num'>" + CL.fmt(r[4]) + "</td></tr>";
+    }
+    body.innerHTML = html;
+    document.getElementById("schedule-count").textContent = lastSchedule.length + "개월";
+  }
+
+  document.getElementById("toggle-schedule").addEventListener("click", function () {
+    var on = scheduleBox.classList.toggle("is-on");
+    this.textContent = on ? "스케줄 접기" : "전체 상환 스케줄 보기";
+    if (on) {
+      renderSchedule();
+      scheduleBox.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  form.addEventListener("input", calc);
+  form.addEventListener("change", calc);
+  document.getElementById("reset").addEventListener("click", function () {
+    document.getElementById("principal").value = "300,000,000";
+    document.getElementById("rate").value = "4.5";
+    document.getElementById("years").value = "30";
+    document.getElementById("income").value = "60,000,000";
+    document.getElementById("other").value = "0";
+    form.querySelector('input[name="method"][value="equal"]').checked = true;
+    calc();
+    CL.toast("초기화했어요");
+  });
+  calc();
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">계</span>
+          <span>계산기랩<small>CalcLab</small></span>
+        </a>
+        <p>프리랜서·직장인·1인 사업자를 위한 세금·급여·사업 계산기를 직접 만들고 검증합니다. 모든 계산은 브라우저에서만 이뤄지며 입력값을 서버로 보내지 않습니다.</p>
+      </div>
+      <div>
+        <h4>계산기</h4>
+        <ul>
+        <li><a href="../tools/freelancer-tax.html">프리랜서 3.3% 계산기</a></li>
+        <li><a href="../tools/salary-calculator.html">연봉 실수령액 계산기</a></li>
+        <li><a href="../tools/vat-invoice.html">부가세·세금계산서</a></li>
+        <li><a href="../tools/severance-pay.html">퇴직금·연차수당</a></li>
+        <li><a href="../tools/loan-dsr.html">대출 이자·DSR</a></li>
+        <li><a href="../tools/project-rate.html">프로젝트 견적</a></li>
+        <li><a href="../tools/income-tax.html">종합소득세</a></li>
+        <li><a href="../tools/rental-yield.html">임대 수익률</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="../about.html">사이트 소개</a></li>
+          <li><a href="../contact.html">문의하기</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../index.html#guide">계산 가이드</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>운영</h4>
+        <ul>
+          <li><a href="../about.html#standard">계산 기준</a></li>
+          <li><a href="../about.html#sources">자료 출처</a></li>
+          <li><a href="../contact.html">오류 제보</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      계산기랩의 모든 계산 결과는 입력값과 공개된 세율·요율을 바탕으로 한 <strong>참고용 추정치</strong>입니다.
+      개인의 소득공제·세액공제, 사업장 조건, 금융기관 심사에 따라 실제 금액과 달라질 수 있으며,
+      세무·법률·금융 자문을 대신하지 않습니다. 정확한 금액은 국세청 홈택스, 근로복지공단, 거래 금융기관 또는 세무 전문가에게 확인하세요.
+    </p>
+    <div class="footer-bottom">
+      <span>© 2026 계산기랩(CalcLab). All rights reserved.</span>
+      <span>본 사이트는 Google AdSense 광고를 게재하며, 광고 수익으로 운영됩니다.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

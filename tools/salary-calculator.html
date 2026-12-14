@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 연봉 실수령액 계산기 — 4대보험·소득세 공제 (계산기랩)</title>
+  <meta name="description" content="2026년 4대보험료율(국민연금 9.5%, 건강보험 7.19%)과 근로소득세를 반영해 월급·연봉 실수령액을 계산합니다. 식대 비과세와 부양가족 수 조정도 지원합니다.">
+  <meta name="author" content="계산기랩 편집팀">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://toy80318-sys.github.io/tools/salary-calculator.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="계산기랩">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="2026 연봉 실수령액 계산기 — 4대보험·소득세 공제 (계산기랩)">
+  <meta property="og:description" content="2026년 4대보험료율(국민연금 9.5%, 건강보험 7.19%)과 근로소득세를 반영해 월급·연봉 실수령액을 계산합니다. 식대 비과세와 부양가족 수 조정도 지원합니다.">
+  <meta property="og:url" content="https://toy80318-sys.github.io/tools/salary-calculator.html">
+  <meta property="og:image" content="https://toy80318-sys.github.io/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="google-adsense-account" content="ca-pub-1613656601514638">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1613656601514638" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://toy80318-sys.github.io/"},{"@type":"ListItem","position":2,"name":"연봉 실수령액 계산기","item":"https://toy80318-sys.github.io/tools/salary-calculator.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2026 연봉 실수령액 계산기","url":"https://toy80318-sys.github.io/tools/salary-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any (웹 브라우저)","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isAccessibleForFree":true,"provider":{"@type":"Organization","name":"계산기랩"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="계산기랩 홈">
+      <span class="brand-mark" aria-hidden="true">계</span>
+      <span>계산기랩<small>CalcLab · 2026 기준</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-controls="site-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="../index.html">전체 계산기</a><a href="../index.html?cat=tax">세금</a><a href="../index.html?cat=pay" class="is-active">급여·퇴직</a><a href="../index.html?cat=biz">사업자</a><a href="../index.html?cat=home">부동산·대출</a><a href="../about.html">사이트 소개</a>
+      <a class="nav-cta" href="../index.html#tools">계산기 찾기</a>
+    </nav>
+  </div>
+</header>
+<main id="main"><div class="container">
+  <nav class="crumbs" aria-label="현재 위치">
+    <a href="../index.html">홈</a><span class="sep">›</span>
+    <a href="../index.html#tools">계산기</a><span class="sep">›</span>
+    <span aria-current="page">연봉 실수령액</span>
+  </nav>
+
+  <div class="page-head">
+    <h1>2026년 연봉·월급 실수령액 계산기</h1>
+    <p class="lede">
+      연봉 계약서의 숫자와 통장에 찍히는 숫자는 다릅니다. 2026년 4대보험료율(국민연금 9.5%, 건강보험 7.19%, 장기요양 0.9448%)과
+      근로소득세를 반영해 <strong>실수령액과 공제 내역</strong>을 계산합니다. 식대 비과세와 부양가족 수 조정도 지원합니다.
+    </p>
+    <div class="page-meta">
+      <span class="tag">2026년 4대보험료율</span>
+      <span class="tag">근로소득세 추정</span>
+      <span class="tag">최근 업데이트 2026-12-14</span>
+    </div>
+  </div>
+
+  <div class="calc-layout">
+    <section class="calc-card" aria-labelledby="calc-title">
+      <div class="calc-card-head">
+        <h2 id="calc-title">급여 조건</h2>
+        <span class="hint">입력 즉시 계산</span>
+      </div>
+      <div class="calc-body">
+        <form id="calc-form" novalidate>
+          <div class="field">
+            <span class="label">금액 기준</span>
+            <div class="seg">
+              <label><input type="radio" name="basis" value="annual" checked><span>연봉</span></label>
+              <label><input type="radio" name="basis" value="monthly"><span>월급</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pay">금액 <span class="sub" id="pay-label">세전 연봉</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="pay" value="36,000,000" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <p class="help">상여금·수당을 포함한 총액으로 입력하세요. 2026년 최저임금 월 환산액은 2,156,880원입니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="nontax">월 비과세액 <span class="sub">식대 등</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="nontax" value="200,000" inputmode="numeric" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <p class="help">식대는 월 20만원까지, 자가운전보조금·보육수당도 각 월 20만원까지 비과세입니다. 없으면 0을 넣으세요.</p>
+          </div>
+
+          <div class="field">
+            <label for="family">부양가족 수 <span class="sub">본인 포함</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="family" value="1" inputmode="numeric" autocomplete="off">
+              <span class="unit">명</span>
+            </div>
+            <p class="help">근로소득 간이세액표와 같은 기준입니다. 배우자·자녀·부모 등 기본공제 대상자를 포함하세요.</p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" id="reset">초기화</button>
+            <button type="button" class="btn" data-copy-result="result">결과 복사</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <aside class="result-card" id="result" aria-live="polite">
+      <div class="result-head">
+        <span class="label">월 실수령액</span>
+        <button class="icon-btn" type="button" data-copy-result="result" aria-label="결과 복사" title="결과 복사">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+        </button>
+      </div>
+      <div class="result-main">
+        <div class="big" id="net-big">2,632,388<em>원</em></div>
+        <div class="sub" id="net-sub">월 급여 3,000,000원 · 공제 367,612원</div>
+        <div class="result-badge" id="rate-badge">공제율 12.3%</div>
+      </div>
+      <div class="result-rows">
+        <div class="rrow"><span class="k">월 급여 (세전)</span><span class="v" id="r-gross">3,000,000원</span></div>
+        <div class="rrow"><span class="k">비과세</span><span class="v" id="r-nontax">200,000원</span></div>
+        <div class="rrow minus"><span class="k">국민연금 4.75%</span><span class="v" id="r-pension">-133,000원</span></div>
+        <div class="rrow minus"><span class="k">건강보험 3.595%</span><span class="v" id="r-health">-100,660원</span></div>
+        <div class="rrow minus"><span class="k">장기요양 0.4724%</span><span class="v" id="r-ltc">-13,226원</span></div>
+        <div class="rrow minus"><span class="k">고용보험 0.9%</span><span class="v" id="r-emp">-25,200원</span></div>
+        <div class="rrow minus"><span class="k">소득세</span><span class="v" id="r-tax">-86,842원</span></div>
+        <div class="rrow minus"><span class="k">지방소득세</span><span class="v" id="r-local">-8,684원</span></div>
+        <div class="rrow"><span class="k">공제 합계</span><span class="v" id="r-total">-367,612원</span></div>
+        <div class="rrow total"><span class="k">월 실수령액</span><span class="v" id="r-net">2,632,388원</span></div>
+        <div class="rrow"><span class="k">연 실수령액 (×12)</span><span class="v" id="r-annual">31,588,656원</span></div>
+      </div>
+      <div class="result-foot">
+        <button class="btn" type="button" data-copy-result="result">결과 복사하기</button>
+      </div>
+      <p class="result-note">※ 소득세는 근로소득공제·기본공제·연금보험료공제·근로소득세액공제를 반영한 추정치로, 실제 급여명세서와 1~3만원 차이가 날 수 있습니다.</p>
+    </aside>
+  </div>
+
+  <article class="article" id="guide" style="margin-top:28px">
+    <h2>월급에서 빠지는 돈은 딱 여섯 가지</h2>
+    <p>
+      급여명세서의 공제 항목은 크게 <strong>4대보험(근로자 부담분)</strong>과 <strong>소득세·지방소득세</strong>로 나뉩니다.
+      회사가 절반을 부담하는 국민연금·건강보험은 근로자 몫만 떼고, 고용보험은 근로자 0.9%만 부담합니다.
+      산재보험은 전액 회사 부담이라 급여에서 빠지지 않습니다.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>항목 (2026년)</th><th class="num">전체 요율</th><th class="num">근로자 부담</th><th>기준</th></tr></thead>
+        <tbody>
+          <tr><td>국민연금</td><td class="num">9.5%</td><td class="num">4.75%</td><td>기준소득월액 (41만~659만원)</td></tr>
+          <tr><td>건강보험</td><td class="num">7.19%</td><td class="num">3.595%</td><td>보수월액 (비과세 제외)</td></tr>
+          <tr><td>장기요양보험</td><td class="num">0.9448%</td><td class="num">0.4724%</td><td>건강보험료 × 13.14%</td></tr>
+          <tr><td>고용보험(실업급여)</td><td class="num">1.8%</td><td class="num">0.9%</td><td>보수월액</td></tr>
+          <tr><td>산재보험</td><td class="num">업종별</td><td class="num">0%</td><td>사업주 전액 부담</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">출처: 국민연금공단·국민건강보험공단 2026년 기준. 국민연금 요율은 2027년 10.0%로 인상될 예정입니다.</p>
+
+    <h2>소득세는 이렇게 계산됩니다</h2>
+    <p>
+      회사는 매달 ‘근로소득 간이세액표’에 따라 소득세를 원천징수합니다. 계산기는 간이세액표의 구조를 다음 순서로 재현합니다.
+    </p>
+    <div class="formula">
+      총급여(연) − 근로소득공제 = 근로소득금액<br>
+      근로소득금액 − 기본공제(1인 150만원) − 연금보험료공제 = 과세표준<br>
+      과세표준 × 6~45% 누진세율 = 산출세액<br>
+      산출세액 − 근로소득세액공제 − 표준세액공제(7만원) = 결정세액<br>
+      결정세액 ÷ 12 = 매월 소득세, × 10% = 지방소득세
+    </div>
+    <p>
+      근로소득공제는 총급여가 커질수록 공제율이 낮아지는 구조입니다(500만원 이하 70%, 1,500만원 이하 40%, 4,500만원 이하 15%,
+      1억원 이하 5%, 초과 2%). 한도는 2,000만원입니다. 근로소득세액공제는 산출세액이 130만원 이하면 55%,
+      초과분은 30%를 공제하되 총급여에 따라 최대 74만원까지로 제한됩니다.
+    </p>
+    <div class="note">
+      <p><strong>간이세액표의 80%·100%·120% 선택</strong>: 근로자는 회사에 원천징수 비율을 80% 또는 120%로 조정해 달라고 요청할 수 있습니다.
+      80%를 선택하면 월 소득세가 줄어 실수령액이 늘지만, 다음 해 연말정산에서 더 낼 수 있습니다. 계산기는 100% 기준입니다.</p>
+    </div>
+
+    <h2>비과세를 활용하면 실수령액이 달라집니다</h2>
+    <p>
+      비과세 급여는 소득세와 4대보험료를 <strong>동시에</strong> 줄여 줍니다. 대표적인 항목은 다음과 같습니다.
+    </p>
+    <ul>
+      <li><strong>식대</strong>: 사내 급식이 없을 때 월 20만원까지 비과세(2023년부터 10만원 → 20만원). 초과분만 과세됩니다.</li>
+      <li><strong>자가운전보조금</strong>: 본인 차량으로 출퇴근·업무 수행 시 월 20만원까지.</li>
+      <li><strong>출산·보육수당</strong>: 6세 이하 자녀를 둔 근로자에게 월 20만원까지.</li>
+      <li><strong>연구보조비·학자금</strong>: 일정 요건을 갖춘 경우.</li>
+    </ul>
+    <p>
+      연봉 협상 때 “식대 20만원 별도”와 “식대 포함 총액”은 1년에 20~40만원 이상 차이가 납니다.
+      계산기에서 비과세액을 0원과 20만원으로 바꿔 보면 월 실수령액 차이를 바로 확인할 수 있습니다.
+    </p>
+
+    <h3>연봉별 실수령액 예시 (1인, 식대 20만원 포함)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>연봉</th><th class="num">월 급여</th><th class="num">4대보험</th><th class="num">소득세+지방세</th><th class="num">월 실수령</th></tr></thead>
+        <tbody>
+          <tr><td>3,000만원</td><td class="num">2,500,000</td><td class="num">약 223,500</td><td class="num">약 36,900</td><td class="num">약 2,239,600</td></tr>
+          <tr><td>3,600만원</td><td class="num">3,000,000</td><td class="num">약 272,100</td><td class="num">약 95,500</td><td class="num">약 2,632,400</td></tr>
+          <tr><td>5,000만원</td><td class="num">4,166,667</td><td class="num">약 385,500</td><td class="num">약 253,600</td><td class="num">약 3,527,600</td></tr>
+          <tr><td>8,000만원</td><td class="num">6,666,667</td><td class="num">약 628,400</td><td class="num">약 713,000</td><td class="num">약 5,325,300</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">계산기로 다시 확인해 보세요. 부양가족 수와 비과세액에 따라 달라집니다.</p>
+
+    <h2>계산할 때 주의할 점</h2>
+    <div class="warn">
+      <p><strong>국민연금은 월급 전체에 붙지 않습니다.</strong> 기준소득월액 상한이 659만원(2026년 7월~2027년 6월)이라 월급이 그보다 많아도 국민연금은 659만원의 4.75%인 313,025원에서 더 늘지 않습니다. 반대로 월급이 41만원보다 적으면 41만원 기준으로 부과됩니다.</p>
+      <p><strong>건강보험료는 비과세를 뺀 보수월액 기준입니다.</strong> 연간 보수 총액을 근무월수로 나눠 결정되므로, 입사 첫해나 상여가 몰린 달에는 실제 급여와 보험료 기준이 다를 수 있습니다.</p>
+      <p><strong>연말정산에서 정산됩니다.</strong> 매월 원천징수는 추정치입니다. 연말정산에서 의료비·교육비·월세·연금계좌 납입 등이 반영되면 실제 부담이 줄거나 늘어 환급·추가 납부가 발생합니다.</p>
+    </div>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>연봉 3,600만원이면 월 실수령액이 얼마인가요?</summary>
+        <div class="faq-body"><p>1인 가구, 식대 20만원 포함 기준으로 약 263만원입니다. 부양가족이 2명이면 소득세가 줄어 약 265만원, 3명이면 약 267만원 수준이 됩니다. 회사의 비과세 항목과 상여 지급 방식에 따라 달라지므로 계산기에서 조건을 맞춰 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>상여금이 있는데 연봉에 포함해서 넣어야 하나요?</summary>
+        <div class="faq-body"><p>네. 원천징수와 4대보험은 실제 지급액 기준으로 이뤄지므로, 기본급과 상여금을 합한 총액을 넣는 것이 정확합니다. 다만 상여가 특정 달에 몰려 지급되면 그 달의 소득세·건강보험료가 일시적으로 늘어납니다. 계산기의 ‘상여금 포함’ 옵션은 연간 총액을 12개월로 나눈 평균값입니다.</p></div>
+      </details>
+      <details>
+        <summary>계산 결과가 실제 급여명세서와 2만원 정도 다릅니다.</summary>
+        <div class="faq-body"><p>소득세는 간이세액표와 공제 항목에 따라 달라집니다. 자녀 공제, 부양가족 수, 비과세 항목, 회사가 적용하는 원천징수 비율(80/100/120%)을 확인해 보세요. 계산기는 100% 기준이며, 4대보험은 2026년 요율을 그대로 적용했습니다.</p></div>
+      </details>
+      <details>
+        <summary>최저임금으로 일하면 실수령액은 얼마인가요?</summary>
+        <div class="faq-body"><p>2026년 최저임금 시급 10,320원, 주 40시간 기준 월 환산액은 2,156,880원입니다. 1인·식대 20만원 기준으로 4대보험과 세금을 빼면 약 1,943,000원 전후가 됩니다. 주휴수당 포함 여부와 근무시간에 따라 달라지니 계산기의 월급 모드에 실제 월 급여를 넣어 확인하세요.</p></div>
+      </details>
+      <details>
+        <summary>2027년에는 요율이 바뀌나요?</summary>
+        <div class="faq-body"><p>국민연금 보험료율이 2026년 9.5%에서 2027년 10.0%(근로자 5.0%)로 인상되고, 2033년까지 매년 0.5%p씩 올라 13%가 됩니다. 건강보험료율은 2027년 동결이 결정되었습니다. 이 계산기는 2026년 기준이며, 요율이 바뀌면 업데이트합니다.</p></div>
+      </details>
+    </div>
+  </article>
+
+  <section class="related">
+    <h2>함께 쓰면 좋은 계산기</h2>
+    <div class="related-grid">
+      <a class="related-item" href="severance-pay.html"><strong>퇴직금·연차수당</strong><span>평균임금으로 퇴직금 계산</span></a>
+      <a class="related-item" href="freelancer-tax.html"><strong>프리랜서 3.3%</strong><span>외주 소득의 세후 실수령</span></a>
+      <a class="related-item" href="income-tax.html"><strong>종합소득세</strong><span>연말정산 이후 종합신고</span></a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("calc-form");
+  var R = CL.RATES_2026;
+  var lastBasis = "annual";
+
+  function basis() {
+    var el = form.querySelector('input[name="basis"]:checked');
+    return el ? el.value : "annual";
+  }
+
+  function calc() {
+    var amount = CL.val("pay");
+    var isAnnual = basis() === "annual";
+    var grossMonthly = isAnnual ? amount / 12 : amount;
+    var nontax = Math.min(CL.val("nontax"), grossMonthly);
+    var taxableMonthly = Math.max(0, grossMonthly - nontax);
+    var family = Math.max(1, CL.val("family") || 1);
+
+    // 4대보험 (근로자 부담, 원 단위 절사)
+    var pensionBase = Math.min(Math.max(taxableMonthly, R.pensionFloor), R.pensionCap);
+    var pension = Math.floor(pensionBase * R.pension + 1e-6);
+    var health = Math.floor(taxableMonthly * R.health + 1e-6);
+    var ltc = Math.floor(health * R.ltcRatio + 1e-6);
+    var emp = Math.floor(taxableMonthly * R.employment + 1e-6);
+
+    // 소득세 (연간 기준 추정)
+    var taxableAnnual = taxableMonthly * 12;
+    var earnedDed = CL.earnedIncomeDeduction(taxableAnnual);
+    var earnedIncome = Math.max(0, taxableAnnual - earnedDed);
+    var pensionAnnual = pension * 12;
+    var basic = 1500000 * family;
+    var taxBase = Math.max(0, earnedIncome - basic - pensionAnnual);
+    var grossTax = CL.incomeTax(taxBase);
+
+    var credit;
+    if (grossTax <= 1300000) credit = grossTax * 0.55;
+    else credit = 715000 + (grossTax - 1300000) * 0.3;
+    var cap;
+    if (taxableAnnual <= 33000000) cap = 740000;
+    else if (taxableAnnual <= 70000000) cap = 660000;
+    else if (taxableAnnual <= 120000000) cap = 500000;
+    else cap = 200000;
+    credit = Math.min(credit, cap);
+    var stdCredit = Math.min(70000, Math.max(0, grossTax - credit));
+    var decided = Math.max(0, grossTax - credit - stdCredit);
+    var local = decided * 0.1;
+
+    var monthlyTax = Math.round(decided / 12);
+    var monthlyLocal = Math.round(local / 12);
+    var totalDeduct = pension + health + ltc + emp + monthlyTax + monthlyLocal;
+    var net = grossMonthly - totalDeduct;
+
+    document.getElementById("net-big").innerHTML = CL.fmt(net) + "<em>원</em>";
+    document.getElementById("net-sub").textContent =
+      "월 급여 " + CL.won(grossMonthly) + " · 공제 " + CL.won(totalDeduct);
+    var rate = grossMonthly > 0 ? (totalDeduct / grossMonthly * 100) : 0;
+    document.getElementById("rate-badge").textContent = "공제율 " + CL.pct(rate, 1);
+
+    document.getElementById("r-gross").textContent = CL.won(grossMonthly);
+    document.getElementById("r-nontax").textContent = CL.won(nontax);
+    document.getElementById("r-pension").textContent = "-" + CL.won(pension);
+    document.getElementById("r-health").textContent = "-" + CL.won(health);
+    document.getElementById("r-ltc").textContent = "-" + CL.won(ltc);
+    document.getElementById("r-emp").textContent = "-" + CL.won(emp);
+    document.getElementById("r-tax").textContent = "-" + CL.won(monthlyTax);
+    document.getElementById("r-local").textContent = "-" + CL.won(monthlyLocal);
+    document.getElementById("r-total").textContent = "-" + CL.won(totalDeduct);
+    document.getElementById("r-net").textContent = CL.won(net);
+    document.getElementById("r-annual").textContent = CL.won(net * 12);
+  }
+
+  form.addEventListener("input", calc);
+  form.addEventListener("change", function (e) {
+    if (e.target && e.target.name === "basis") {
+      var b = basis();
+      if (b !== lastBasis) {
+        var el = document.getElementById("pay");
+        var v = CL.int(el.value);
+        el.value = CL.fmt(b === "monthly" ? v / 12 : v * 12);
+        lastBasis = b;
+        document.getElementById("pay-label").textContent = b === "monthly" ? "세전 월급" : "세전 연봉";
+      }
+    }
+    calc();
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    document.getElementById("pay").value = "36,000,000";
+    document.getElementById("nontax").value = "200,000";
+    document.getElementById("family").value = "1";
+    form.querySelector('input[name="basis"][value="annual"]').checked = true;
+    lastBasis = "annual";
+    document.getElementById("pay-label").textContent = "세전 연봉";
+    calc();
+    CL.toast("초기화했어요");
+  });
+  calc();
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">계</span>
+          <span>계산기랩<small>CalcLab</small></span>
+        </a>
+        <p>프리랜서·직장인·1인 사업자를 위한 세금·급여·사업 계산기를 직접 만들고 검증합니다. 모든 계산은 브라우저에서만 이뤄지며 입력값을 서버로 보내지 않습니다.</p>
+      </div>
+      <div>
+        <h4>계산기</h4>
+        <ul>
+        <li><a href="../tools/freelancer-tax.html">프리랜서 3.3% 계산기</a></li>
+        <li><a href="../tools/salary-calculator.html">연봉 실수령액 계산기</a></li>
+        <li><a href="../tools/vat-invoice.html">부가세·세금계산서</a></li>
+        <li><a href="../tools/severance-pay.html">퇴직금·연차수당</a></li>
+        <li><a href="../tools/loan-dsr.html">대출 이자·DSR</a></li>
+        <li><a href="../tools/project-rate.html">프로젝트 견적</a></li>
+        <li><a href="../tools/income-tax.html">종합소득세</a></li>
+        <li><a href="../tools/rental-yield.html">임대 수익률</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="../about.html">사이트 소개</a></li>
+          <li><a href="../contact.html">문의하기</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../index.html#guide">계산 가이드</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>운영</h4>
+        <ul>
+          <li><a href="../about.html#standard">계산 기준</a></li>
+          <li><a href="../about.html#sources">자료 출처</a></li>
+          <li><a href="../contact.html">오류 제보</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      계산기랩의 모든 계산 결과는 입력값과 공개된 세율·요율을 바탕으로 한 <strong>참고용 추정치</strong>입니다.
+      개인의 소득공제·세액공제, 사업장 조건, 금융기관 심사에 따라 실제 금액과 달라질 수 있으며,
+      세무·법률·금융 자문을 대신하지 않습니다. 정확한 금액은 국세청 홈택스, 근로복지공단, 거래 금융기관 또는 세무 전문가에게 확인하세요.
+    </p>
+    <div class="footer-bottom">
+      <span>© 2026 계산기랩(CalcLab). All rights reserved.</span>
+      <span>본 사이트는 Google AdSense 광고를 게재하며, 광고 수익으로 운영됩니다.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
