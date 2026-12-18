@@ -35,6 +35,25 @@
     return (Math.round(CL.int(n) * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace(/\.?0+$/, "") + "%";
   };
 
+  /* ---------- 영문 페이지(en/) 표기 ---------- */
+  CL.num = function (n, digits) {
+    var d = digits == null ? 0 : digits;
+    return Number(CL.int(n) || 0).toLocaleString("en-US", {
+      minimumFractionDigits: d,
+      maximumFractionDigits: d
+    });
+  };
+  CL.money = function (n, digits) {
+    var d = digits == null ? 0 : digits;
+    return "$" + CL.num(n, d);
+  };
+  // 소수 값을 그대로 살리고 싶을 때 (크레딧 단가 등)
+  CL.float = function (v) {
+    var s = String(v == null ? "" : v).replace(/[^\d.]/g, "");
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  };
+
   /* ---------- 세율 ---------- */
   // 2026년 종합소득세 과세표준 구간 (소득세법 제55조, 2023년 개정 구간 유지)
   CL.BRACKETS = [

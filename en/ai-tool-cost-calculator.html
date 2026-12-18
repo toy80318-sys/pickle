@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Tool Cost Calculator — Cost per Generation, Seat and Month — CalcLab</title>
+  <meta name="description" content="Work out what an AI subscription really costs: effective monthly price after the annual discount, overage charges, cost per generation and cost per seat. Free calculator, no signup.">
+  <meta name="author" content="CalcLab Editorial Team">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://toy80318-sys.github.io/pickle/en/ai-tool-cost-calculator.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/app.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CalcLab">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="AI Tool Cost Calculator — Cost per Generation, Seat and Month — CalcLab">
+  <meta property="og:description" content="Work out what an AI subscription really costs: effective monthly price after the annual discount, overage charges, cost per generation and cost per seat. Free calculator, no signup.">
+  <meta property="og:url" content="https://toy80318-sys.github.io/pickle/en/ai-tool-cost-calculator.html">
+  <meta property="og:image" content="https://toy80318-sys.github.io/pickle/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="google-adsense-account" content="ca-pub-1613656601514638">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1613656601514638" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toy80318-sys.github.io/pickle/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://toy80318-sys.github.io/pickle/en/"},{"@type":"ListItem","position":3,"name":"AI tool cost calculator","item":"https://toy80318-sys.github.io/pickle/en/ai-tool-cost-calculator.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Tool Cost Calculator","url":"https://toy80318-sys.github.io/pickle/en/ai-tool-cost-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"provider":{"@type":"Organization","name":"CalcLab"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../en/index.html" aria-label="CalcLab home">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span>CalcLab<small>Free tools · 2026</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Main menu">
+      <a href="../en/index.html">All tools</a><a href="../en/freelance-rate-calculator.html">Hourly rate</a><a href="../en/ai-tool-cost-calculator.html" class="is-active">AI tool cost</a><a href="../en/privacy.html">Privacy</a>
+      <a class="nav-lang" href="../index.html" hreflang="ko" lang="ko">한국어</a>
+      <a class="nav-cta" href="../en/index.html#tools">Find a tool</a>
+    </nav>
+  </div>
+</header>
+<main id="main"><div class="container">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="index.html">Home</a><span class="sep">›</span>
+    <a href="index.html#tools">Tools</a><span class="sep">›</span>
+    <span aria-current="page">AI tool cost</span>
+  </nav>
+
+  <div class="page-head">
+    <h1>AI tool cost calculator</h1>
+    <p class="lede">
+      An AI subscription is priced in three different units at once — seats, credits and overage — and the
+      number on the pricing page is none of them. Enter the plan you are considering and how much you actually
+      generate, and see the <strong>true monthly cost, the cost per generation, the cost per usable output</strong>
+      and what the annual discount is really worth.
+    </p>
+    <div class="page-meta">
+      <span class="tag">Works for image, video, 3D and text tools</span>
+      <span class="tag">No signup</span>
+      <span class="tag">Updated 2026-12-18</span>
+    </div>
+  </div>
+
+  <div class="calc-layout">
+    <section class="calc-card" aria-labelledby="calc-title">
+      <div class="calc-card-head">
+        <h2 id="calc-title">Plan and usage</h2>
+        <span class="hint">Updates as you type</span>
+      </div>
+      <div class="calc-body">
+        <form id="calc-form" novalidate>
+          <div class="field">
+            <label for="price">Plan price <span class="sub">per seat, per month</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num wide" id="price" value="30" inputmode="decimal" autocomplete="off">
+              <span class="unit">USD</span>
+            </div>
+            <p class="help">Use the monthly price, even if you plan to pay annually — the discount is applied below.</p>
+          </div>
+
+          <div class="field">
+            <span class="label">Billing cycle</span>
+            <div class="seg">
+              <label><input type="radio" name="billing" value="monthly" checked><span>Monthly</span></label>
+              <label><input type="radio" name="billing" value="annual"><span>Annual</span></label>
+            </div>
+            <p class="help">Annual billing usually trades a discount for a full year of lock-in.</p>
+          </div>
+
+          <div class="field" id="discount-field">
+            <label for="discount">Annual discount <span class="sub">off the monthly price</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="discount" value="20" inputmode="numeric" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <p class="help">Only used when billing is annual. 15–25% is a common range.</p>
+          </div>
+
+          <div class="field">
+            <label for="seats">Seats <span class="sub">people on the plan</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num wide" id="seats" value="1" inputmode="numeric" autocomplete="off">
+              <span class="unit">seats</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="credits">Included credits or generations <span class="sub">per seat, per month</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num wide" id="credits" value="1000" inputmode="numeric" autocomplete="off">
+              <span class="unit">units</span>
+            </div>
+            <p class="help">Whatever the plan counts in — credits, renders, generations, minutes. Use one unit consistently.</p>
+          </div>
+
+          <div class="field">
+            <label for="overage">Overage price per extra unit <span class="sub">optional</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num dec wide" id="overage" value="0.02" inputmode="decimal" autocomplete="off">
+              <span class="unit">USD</span>
+            </div>
+            <p class="help">From the pricing page or a top-up pack. If overage is blocked on your plan, the real overage cost is moving up a tier.</p>
+          </div>
+
+          <div class="field">
+            <label for="usage">Units you actually use <span class="sub">per month</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num wide" id="usage" value="1500" inputmode="numeric" autocomplete="off">
+              <span class="unit">units</span>
+            </div>
+            <p class="help">Your real monthly volume, not the plan's allowance. Check last month's usage if you already have the tool.</p>
+          </div>
+
+          <div class="field">
+            <label for="useful">Output you actually keep <span class="sub">% after rework</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num" id="useful" value="70" inputmode="numeric" autocomplete="off">
+              <span class="unit">%</span>
+            </div>
+            <p class="help">Generations you ship, not the ones you delete. Image, video and 3D tools commonly sit at 50–80%.</p>
+          </div>
+
+          <div class="field">
+            <label for="hours">Hours saved per month <span class="sub">optional</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num wide" id="hours" value="10" inputmode="numeric" autocomplete="off">
+              <span class="unit">hours</span>
+            </div>
+            <p class="help">Hours this tool gives back compared with doing the work by hand.</p>
+          </div>
+
+          <div class="field">
+            <label for="hourvalue">Value of your hour <span class="sub">your rate</span></label>
+            <div class="input-wrap">
+              <input type="text" class="num wide" id="hourvalue" value="60" inputmode="numeric" autocomplete="off">
+              <span class="unit">USD</span>
+            </div>
+            <p class="help">If you are not sure, use the hourly rate from the <a href="freelance-rate-calculator.html">freelance rate calculator</a>.</p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" id="reset">Reset</button>
+            <button type="button" class="btn" data-copy-result="result">Copy result</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <aside class="result-card" id="result" aria-live="polite">
+      <div class="result-head">
+        <span class="label">TRUE MONTHLY COST</span>
+        <button class="icon-btn" type="button" data-copy-result="result" aria-label="Copy result" title="Copy result">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+        </button>
+      </div>
+      <div class="result-main">
+        <div class="big" id="cost-big">$40<em>/mo</em></div>
+        <div class="sub" id="cost-sub">$0.027 per generation · $0.038 per usable output</div>
+        <div class="result-badge" id="cost-badge">$360 a year · overage is 25% of the bill</div>
+      </div>
+      <div class="result-rows">
+        <div class="rrow"><span class="k">Plan cost (after discount)</span><span class="v" id="r-plan">$30</span></div>
+        <div class="rrow"><span class="k">Seats</span><span class="v" id="r-seats">1</span></div>
+        <div class="rrow"><span class="k">Included units</span><span class="v" id="r-included">1,000</span></div>
+        <div class="rrow"><span class="k">Extra units billed</span><span class="v" id="r-extra">500</span></div>
+        <div class="rrow"><span class="k">Overage cost</span><span class="v" id="r-over">$10</span></div>
+        <div class="rrow total"><span class="k">True monthly cost</span><span class="v" id="r-total">$40</span></div>
+        <div class="rrow"><span class="k">Annual cost</span><span class="v" id="r-annual">$360</span></div>
+        <div class="rrow"><span class="k">Annual billing saves</span><span class="v" id="r-saving">$0</span></div>
+        <div class="rrow"><span class="k">Cost per generation</span><span class="v" id="r-perunit">$0.027</span></div>
+        <div class="rrow"><span class="k">Cost per usable output</span><span class="v" id="r-usable">$0.038</span></div>
+        <div class="rrow"><span class="k">Value of time saved</span><span class="v" id="r-value">$600</span></div>
+        <div class="rrow total"><span class="k">Net monthly value</span><span class="v" id="r-net">$560</span></div>
+      </div>
+      <div class="result-foot">
+        <button class="btn" type="button" data-copy-result="result">Copy the breakdown</button>
+      </div>
+      <p class="result-note">Estimates from your own inputs only. Vendor prices, credit definitions and overage rules change — check them on the vendor's page before you commit.</p>
+    </aside>
+  </div>
+
+  <article class="article" id="guide" style="margin-top:28px">
+    <h2>The sticker price is not the cost</h2>
+    <p>
+      AI tools are not priced like software was ten years ago. A design app had a price per seat and that was
+      that. A generative tool charges for <strong>seats</strong>, for <strong>usage</strong> measured in credits
+      or generations, and often for <strong>overage</strong> once the monthly allowance is gone. The headline
+      "$30 a month" describes the first of those three and quietly assumes the other two do not exist.
+    </p>
+    <p>
+      The gap matters because the usage curve of these tools is steep. A single 3D model, a four-second video
+      shot or a high-resolution image set can consume dozens of units, and the first attempts are always the
+      ones you throw away. A plan that looks affordable at ten generations a month can be three times its
+      list price at two hundred — and the person paying it often does not notice, because the charge arrives
+      as one line on a card statement.
+    </p>
+    <div class="tip">
+      <p><strong>Do this once per tool.</strong> Take last month's actual usage, put it in the calculator with the plan you are on, and write the cost per usable output on a sticky note. That single number lets you compare a 3D tool, a video tool and a stock library in the same units for the first time.</p>
+    </div>
+
+    <h2>Seats, credits and overage — three ways to be surprised</h2>
+    <ul>
+      <li><strong>Seats multiply everything.</strong> Per-seat pricing means the plan cost, the included allowance and the overage threshold all scale with headcount. Three seats on a $30 plan is not $30 with more people; it is a $90 bill and three separate usage curves.</li>
+      <li><strong>Credits are not comparable between vendors.</strong> One service counts a 3D model as 20 credits and another as 5, so "1,000 credits" means nothing across products. Convert to <em>outputs per month</em> before comparing, then to cost per output.</li>
+      <li><strong>Overage is where the plan breaks.</strong> Either the tool bills the excess per unit (cheap and invisible until it is not) or it blocks you until you upgrade (a workflow interruption that costs more than the money).</li>
+    </ul>
+    <p>
+      The calculator's <em>extra units billed</em> and <em>overage cost</em> rows exist so the surprise arrives
+      here rather than at the end of the month. If overage is a large share of your total, you are not really
+      on the plan you think you are on — you are on a pay-as-you-go plan with a subscription fee attached,
+      and the next tier up is usually cheaper.
+    </p>
+
+    <h2>Annual discounts: the math, then the lock-in</h2>
+    <p>
+      A 20% annual discount is not a 20% saving on a tool you might stop using in March. Paying $288 up front
+      for a year to save $72 only works if you were going to spend the full $360 anyway. Put the discount in
+      the calculator, look at the <em>annual cost</em> row, and ask the only question that matters: will I still
+      be using this in eleven months?
+    </p>
+    <div class="formula">
+      Effective monthly price = monthly price × (1 − annual discount)<br>
+      Annual saving = monthly price × 12 × annual discount<br>
+      True monthly cost = (effective monthly price × seats) + overage cost<br>
+      Cost per usable output = true monthly cost ÷ (units used × share you keep)
+    </div>
+    <p>
+      The order of operations matters. Compute the per-output cost <em>after</em> overage and <em>after</em>
+      the rework rate, because that is the number that behaves like a unit cost in your own pricing. A tool at
+      $0.03 per usable output and one at $0.08 look like a rounding difference on the pricing page and a
+      different business at a thousand outputs a month.
+    </p>
+
+    <h2>Cost per usable output is the only number that matters</h2>
+    <p>
+      Generative tools produce candidates, not products. If one in three generations is usable, the real cost
+      of an output is three times the cost of a generation. This is why two tools with the same price per
+      credit can differ by 2–3× in practice: the better one needs fewer attempts to reach something you would
+      actually ship.
+    </p>
+    <p>
+      Measure it honestly for a week. Count generations, count outputs you kept, divide. The
+      <em>output you actually keep</em> field in the calculator is that percentage, and it changes the result
+      more than the discount usually does.
+    </p>
+    <div class="warn">
+      <p><strong>Do not compare a generator with a library.</strong> A stock asset library has a 100% usable rate by definition — you only pay for what you take. Compare a generative tool with the manual alternative (hours × your rate), not with a fixed catalogue.</p>
+    </div>
+
+    <h2>Comparing tools that price differently</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Illustrative plan</th><th class="num">True monthly</th><th class="num">Units used</th><th class="num">Overage share</th><th class="num">$ / generation</th><th class="num">$ / usable output</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hobby tier, monthly</td><td class="num">$23</td><td class="num">600</td><td class="num">13%</td><td class="num">$0.038</td><td class="num">$0.055</td></tr>
+          <tr><td>Pro tier, annual (20% off)</td><td class="num">$34</td><td class="num">1,500</td><td class="num">29%</td><td class="num">$0.023</td><td class="num">$0.032</td></tr>
+          <tr><td>Studio tier, annual (20% off)</td><td class="num">$126</td><td class="num">6,000</td><td class="num">24%</td><td class="num">$0.021</td><td class="num">$0.030</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">
+      Not vendor prices — three generic plans run through the same formula with a 70% usable rate, to show how
+      the per-output cost flattens as volume rises. Put your real plan into the calculator above for your own numbers.
+    </p>
+    <p>
+      The pattern in that table is the useful part: past a point, a bigger tier costs more per month and less
+      per output. The crossover is where you stop buying the small plan and the overage together and start
+      buying the volume plan. The calculator gives you the crossover directly — raise <em>units used</em>
+      until the overage share passes about a third of the bill, and the tier above is almost always the
+      cheaper answer.
+    </p>
+
+    <h2>The costs that are not on the pricing page</h2>
+    <ul>
+      <li><strong>Onboarding time.</strong> Two to ten hours before the tool produces anything you would ship. At a $60 hour that is $120–600 — often more than a quarter of the annual subscription.</li>
+      <li><strong>Export and format limits.</strong> A tool that cannot export the format your pipeline needs turns into manual conversion work every single time.</li>
+      <li><strong>Storage and bandwidth.</strong> Assets have to live somewhere; large video and 3D files make that somewhere expensive.</li>
+      <li><strong>API and automation tiers.</strong> Anything you want to script is usually a tier above the plan you were looking at.</li>
+      <li><strong>Cancellation friction.</strong> Annual lock-in plus a credit balance that expires is a real cost when the tool stops fitting your work.</li>
+    </ul>
+
+    <h2>The value side — hours saved</h2>
+    <p>
+      A cost per output is only half an answer. The other half is what the saved time is worth: if the tool
+      returns ten hours a month and your hour is worth $60, the value is $600 against a $34 bill — a
+      17× return, and an easy decision. If the same tool returns two hours, it is $120 against $34: still
+      positive, but no longer strategic.
+    </p>
+    <p>
+      Be careful with this number. "Hours saved" that would otherwise have been spent scrolling is not worth
+      your rate. Count only hours that would have gone into billable work.
+    </p>
+
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details>
+        <summary>Should I use the monthly or the annual price in the first field?</summary>
+        <div class="faq-body"><p>The monthly price, always — then choose the billing cycle separately. That way the annual discount is applied by the calculator and you can see both the saving and the true monthly cost of the commitment.</p></div>
+      </details>
+      <details>
+        <summary>My tool does not sell credits. How do I use this?</summary>
+        <div class="faq-body"><p>Pick whatever one unit of work is — a render, a generation, a minute of video — and use the plan's monthly allowance as the included units. If the plan is unlimited, leave overage at 0 and the cost per output becomes the plan cost divided by your realistic monthly volume, which is still the number you want.</p></div>
+      </details>
+      <details>
+        <summary>What is a good cost per usable output?</summary>
+        <div class="faq-body"><p>There is no universal figure; it depends on what you sell. Compare it with the manual alternative: hours per output × your rate. If the tool's per-output cost is under about a tenth of the manual cost, the tool is cheap regardless of how the subscription feels.</p></div>
+      </details>
+      <details>
+        <summary>Why does overage make the per-output cost jump?</summary>
+        <div class="faq-body"><p>Because overage is billed per unit at a rate usually higher than the effective rate inside the plan. At 50% overage the excess can be a third of the bill while being only a sixth of your usage — the calculator shows the share so you can see when a tier change is cheaper.</p></div>
+      </details>
+      <details>
+        <summary>Can I use this for a team plan?</summary>
+        <div class="faq-body"><p>Yes. Set seats to the number of people and use the per-seat price and per-seat allowance. If the vendor shares one credit pool across the team instead, put the total allowance in and set seats to 1 — the cost per output is the number that matters either way.</p></div>
+      </details>
+      <details>
+        <summary>How often do vendor prices change?</summary>
+        <div class="faq-body"><p>Often, and credit definitions change with them. Re-run the numbers whenever a plan you use changes its pricing page, and before any annual renewal.</p></div>
+      </details>
+    </div>
+    <p class="small text-muted">
+      Pricing your own work as well? Start with the
+      <a href="freelance-rate-calculator.html">freelance hourly rate calculator</a>.
+    </p>
+  </article>
+
+  
+  <section class="aff-panel" data-aff-slot="creative" aria-labelledby="aff-creative-title">
+    <div class="aff-panel-head">
+      <h2 id="aff-creative-title">AI and 3D tools, compared by unit cost</h2>
+      <p>Tool subscriptions are part of your cost base. Work out cost per usable output, not the monthly list price, before you quote.</p>
+    </div>
+    <div class="aff-grid">
+      <article class="aff-card is-pending" data-aff-id="meshy">
+        <div class="aff-card-top"><span class="aff-tag">AI 3D</span><span class="aff-state">No link yet</span></div>
+        <h3>Meshy AI</h3>
+        <p>Text-to-3D model generation. Credit-based pricing, so compare it by cost per usable model, not by the sticker price.</p>
+        <span class="aff-cta is-off">Link pending</span>
+      </article>
+      <article class="aff-card is-pending" data-aff-id="tripo">
+        <div class="aff-card-top"><span class="aff-tag">AI 3D</span><span class="aff-state">No link yet</span></div>
+        <h3>Tripo AI</h3>
+        <p>Image and text to 3D mesh. Check topology quality and rework rate before you build it into a per-model cost.</p>
+        <span class="aff-cta is-off">Link pending</span>
+      </article>
+      <article class="aff-card is-pending" data-aff-id="hyper3d">
+        <div class="aff-card-top"><span class="aff-tag">AI 3D</span><span class="aff-state">No link yet</span></div>
+        <h3>Hyper3D Rodin</h3>
+        <p>Pay-by-result: credits are only confirmed after you preview. At volume that difference moves the monthly bill a lot.</p>
+        <span class="aff-cta is-off">Link pending</span>
+      </article>
+      <a class="aff-card is-open" href="../contact.html" data-aff-id="partner">
+        <div class="aff-card-top"><span class="aff-tag">PARTNER</span></div>
+        <h3>This slot is open</h3>
+        <p>Space for a tax, AI/3D or creator-tool partner. Only tools that genuinely help readers are listed here.</p>
+        <span class="aff-cta">Partnership enquiries →</span>
+      </a>
+    </div>
+    <p class="aff-disclosure">This section may contain affiliate or sponsored links, and CalcLab may earn a commission from purchases made through them. Entries without an agreed link are shown as plain information cards, not ads. Ordering and recommendations follow published pricing structure, not commission rates.</p>
+  </section>
+
+  <section class="related">
+    <h2>Keep going</h2>
+    <div class="related-grid">
+      <a class="related-item" href="freelance-rate-calculator.html"><strong>Freelance rate calculator</strong><span>What your hour must earn</span></a>
+      <a class="related-item" href="../tools/project-rate.html"><strong>프로젝트 견적 계산기 (KO)</strong><span>Korean breakeven and quotes</span></a>
+      <a class="related-item" href="index.html"><strong>All CalcLab tools</strong><span>Back to the list</span></a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("calc-form");
+
+  function billing() {
+    var el = form.querySelector('input[name="billing"]:checked');
+    return el ? el.value : "monthly";
+  }
+  function usd(n, d) { return CL.money(n, d == null ? 0 : d); }
+  function usd3(n) { return CL.money(n, n > 0 && n < 10 ? 3 : 2); }
+
+  function calc() {
+    var price = CL.float(document.getElementById("price").value);
+    var discount = Math.min(90, Math.max(0, CL.float(document.getElementById("discount").value)));
+    var seats = Math.max(1, CL.val("seats"));
+    var credits = CL.val("credits");
+    var overage = CL.float(document.getElementById("overage").value);
+    var usage = CL.val("usage");
+    var useful = Math.min(100, Math.max(1, CL.val("useful"))) / 100;
+    var hours = CL.val("hours");
+    var hourValue = CL.val("hourvalue");
+
+    var annual = billing() === "annual";
+    var perSeat = annual ? price * (1 - discount / 100) : price;
+    var planCost = perSeat * seats;
+    var annualCost = planCost * 12;
+    var saving = annual ? (price * 12 * (discount / 100)) * seats : 0;
+    var included = credits * seats;
+    var extra = Math.max(0, usage - included);
+    var overCost = extra * overage;
+    var total = planCost + overCost;
+    var perUnit = usage > 0 ? total / usage : 0;
+    var usableUnits = usage * useful;
+    var perUsable = usableUnits > 0 ? total / usableUnits : 0;
+    var value = hours * hourValue;
+    var net = value - total;
+
+    document.getElementById("cost-big").innerHTML = usd(total) + "<em>/mo</em>";
+    document.getElementById("cost-sub").textContent =
+      usd3(perUnit) + " per generation · " + usd3(perUsable) + " per usable output";
+
+    var share = total > 0 ? Math.round((overCost / total) * 100) : 0;
+    document.getElementById("cost-badge").textContent =
+      usd(annualCost) + " a year · overage is " + share + "% of the bill";
+    document.getElementById("cost-badge").classList.toggle("neg", share >= 40);
+
+    document.getElementById("r-plan").textContent = usd(planCost);
+    document.getElementById("r-seats").textContent = CL.num(seats);
+    document.getElementById("r-included").textContent = CL.num(included);
+    document.getElementById("r-extra").textContent = CL.num(extra);
+    document.getElementById("r-over").textContent = usd(overCost);
+    document.getElementById("r-total").textContent = usd(total);
+    document.getElementById("r-annual").textContent = usd(annualCost);
+    document.getElementById("r-saving").textContent = usd(saving);
+    document.getElementById("r-perunit").textContent = usd3(perUnit);
+    document.getElementById("r-usable").textContent = usd3(perUsable);
+    document.getElementById("r-value").textContent = usd(value);
+    document.getElementById("r-net").textContent = usd(net);
+    document.getElementById("r-net").style.color = net < 0 ? "#fda4af" : "";
+
+    var df = document.getElementById("discount-field");
+    df.style.opacity = annual ? "1" : ".5";
+    document.getElementById("discount").disabled = !annual;
+  }
+
+  form.addEventListener("input", calc);
+  form.addEventListener("change", calc);
+  document.getElementById("reset").addEventListener("click", function () {
+    document.getElementById("price").value = "30";
+    document.getElementById("discount").value = "20";
+    document.getElementById("seats").value = "1";
+    document.getElementById("credits").value = "1000";
+    document.getElementById("overage").value = "0.02";
+    document.getElementById("usage").value = "1500";
+    document.getElementById("useful").value = "70";
+    document.getElementById("hours").value = "10";
+    document.getElementById("hourvalue").value = "60";
+    form.querySelector('input[name="billing"][value="monthly"]').checked = true;
+    calc();
+    CL.toast("Reset");
+  });
+  calc();
+})();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../en/index.html">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>CalcLab<small>Free tools</small></span>
+        </a>
+        <p>Free calculators for freelancers and small teams. Everything runs in your browser, and nothing you type is sent to a server.</p>
+      </div>
+      <div>
+        <h4>English tools</h4>
+        <ul>
+          <li><a href="../en/freelance-rate-calculator.html">Freelance rate calculator</a></li>
+          <li><a href="../en/ai-tool-cost-calculator.html">AI tool cost calculator</a></li>
+          <li><a href="../en/index.html">All tools</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>More</h4>
+        <ul>
+          <li><a href="../en/privacy.html">Privacy &amp; cookies</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../terms.html">Terms (Korean)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>한국어</h4>
+        <ul>
+          <li><a href="../index.html">계산기랩 홈</a></li>
+          <li><a href="../tools/project-rate.html">프로젝트 견적 계산기</a></li>
+          <li><a href="../tools/freelancer-tax.html">프리랜서 3.3% 계산기</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      Every result is an <strong>estimate</strong> built from the figures you enter and published rates.
+      Tax rules, exchange rates and vendor pricing differ by country and change over time, so confirm numbers
+      with a qualified accountant or the vendor before you rely on them. CalcLab is not a substitute for professional advice.
+    </p>
+    <div class="footer-bottom">
+      <span>© 2026 CalcLab. All rights reserved.</span>
+      <span>This site displays Google AdSense ads, which fund it.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

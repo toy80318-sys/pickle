@@ -290,6 +290,7 @@ input[type="text"], input[type="number"], input[type="date"], select {
   transition: border-color .15s, box-shadow .15s;
 }
 input.num { text-align: right; padding-right: 44px; font-variant-numeric: tabular-nums; font-weight: 600; }
+input.num.wide { padding-right: 74px; }  /* 긴 단위(hours·units·USD)용 */
 input:focus, select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(29, 78, 216, .12); }
 input[aria-invalid="true"] { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(190, 18, 60, .1); }
 select { appearance: none; background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px; cursor: pointer; }
@@ -444,6 +445,46 @@ tr.is-sum td { background: #f8fafc; font-weight: 800; }
 .related-item strong { display: block; font-size: .92rem; margin-bottom: 4px; }
 .related-item span { font-size: .8rem; color: var(--muted); }
 
+/* ---------- Language switch ---------- */
+.nav-lang {
+  font-size: .78rem; font-weight: 800; letter-spacing: .02em;
+  border: 1px solid var(--line-strong); padding: 6px 10px; border-radius: 8px;
+  color: var(--ink-2); white-space: nowrap;
+}
+.nav-lang:hover { background: var(--night); border-color: var(--night); color: #fff !important; text-decoration: none; }
+
+/* ---------- 제휴·추천 슬롯 ---------- */
+.aff-panel {
+  margin-top: 26px; padding: 26px 24px 20px;
+  border: 1px solid #dbe4ff; border-radius: var(--radius);
+  background: linear-gradient(180deg, #f8faff 0%, #ffffff 72%);
+}
+.aff-panel-head h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.aff-panel-head p { margin: 0 0 18px; color: var(--ink-2); font-size: .92rem; max-width: 800px; }
+.aff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.aff-card {
+  display: flex; flex-direction: column; gap: 6px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px 18px; color: inherit; position: relative;
+}
+a.aff-card:hover { border-color: #c7d7f5; box-shadow: var(--shadow); text-decoration: none; }
+.aff-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.aff-tag {
+  font-size: .66rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--brand); background: var(--brand-soft); padding: 3px 8px; border-radius: 6px;
+}
+.aff-state { font-size: .68rem; font-weight: 700; color: var(--muted); }
+.aff-state.is-live { color: var(--mint); }
+.aff-card h3 { margin: 4px 0 0; font-size: .98rem; }
+.aff-card p { margin: 0; color: var(--muted); font-size: .85rem; }
+.aff-cta { margin-top: auto; padding-top: 10px; font-size: .82rem; font-weight: 800; color: var(--brand); }
+.aff-cta.is-off { color: var(--muted); font-weight: 600; }
+.aff-card.is-pending { background: #fcfdff; border-style: dashed; }
+.aff-card.is-open { background: #fffdf7; border-color: #fde68a; }
+.aff-card.is-open .aff-cta { color: var(--amber); }
+.aff-card.is-open .aff-tag { background: #fffbeb; color: var(--amber); }
+.aff-disclosure { margin: 16px 0 0; font-size: .72rem; color: var(--muted); line-height: 1.65; }
+
 /* Footer */
 .site-footer { background: var(--night); color: #94a3b8; margin-top: 64px; padding: 48px 0 32px; font-size: .88rem; }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; }
@@ -490,6 +531,7 @@ tr.is-sum td { background: #f8fafc; font-weight: 800; }
   .calc-layout { grid-template-columns: 1fr; }
   .result-card { position: static; }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .aff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
   .footer-grid > div:last-child { display: none; }
   .related-grid { grid-template-columns: 1fr 1fr; }
@@ -512,6 +554,8 @@ tr.is-sum td { background: #f8fafc; font-weight: 800; }
   .hero-sub { font-size: .96rem; }
   .section { padding: 40px 0; }
   .grid-3, .grid-2 { grid-template-columns: 1fr; }
+  .aff-grid { grid-template-columns: 1fr; }
+  .aff-panel { padding: 22px 18px 16px; }
   .article { padding: 26px 20px; }
   .page-head h1 { font-size: 1.62rem; }
   .result-main .big { font-size: 1.85rem; }
